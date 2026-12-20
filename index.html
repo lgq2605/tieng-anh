@@ -1,0 +1,2794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ôn Thi Tiếng Anh 10 — Luyện Trắc Nghiệm Thông Minh (v2 Offline)</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eng10_theme_v2');
+        var isDark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* ===== 1. DESIGN TOKENS (PURE CSS — 100% OFFLINE & ECO) ===== */
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --border: #dde3ec;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+      --primary-text: #1d4ed8;
+
+      --ok: #059669;
+      --ok-hover: #047857;
+      --ok-soft: #ecfdf5;
+      --ok-border: #34d399;
+      --ok-text: #065f46;
+
+      --bad: #e11d48;
+      --bad-hover: #be123c;
+      --bad-soft: #fff1f2;
+      --bad-border: #fb7185;
+      --bad-text: #9f1239;
+
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+
+      --blank-bg: #e0e7ff;
+      --blank-text: #3730a3;
+      --err-u: #2563eb;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --header-h: 116px;
+    }
+
+    html.dark {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --surface-hover: #334155;
+      --border: #253147;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #102042;
+      --primary-border: #3b82f6;
+      --primary-text: #93c5fd;
+
+      --ok: #10b981;
+      --ok-hover: #059669;
+      --ok-soft: #062b22;
+      --ok-border: #10b981;
+      --ok-text: #6ee7b7;
+
+      --bad: #f43f5e;
+      --bad-hover: #e11d48;
+      --bad-soft: #2e0f1c;
+      --bad-border: #f43f5e;
+      --bad-text: #fda4af;
+
+      --warn: #f59e0b;
+      --warn-soft: #291c06;
+      --warn-border: #92400e;
+      --warn-text: #fcd34d;
+
+      --blank-bg: #262559;
+      --blank-text: #c7d2fe;
+      --err-u: #93c5fd;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ===== 2. RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button, input {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+    button {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    @media (min-width: 640px) {
+      .container { padding-left: 22px; padding-right: 22px; }
+    }
+
+    /* ===== 3. HEADER & NAV ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      padding-bottom: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .offline-dot {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ok-text);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      border-radius: 999px;
+      padding: 4px 9px;
+    }
+    @media (min-width: 480px) {
+      .offline-dot { display: inline-flex; align-items: center; gap: 4px; }
+      .brand-title { font-size: 17px; }
+      .brand-sub { font-size: 12px; }
+    }
+    .icon-btn {
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-grid;
+      place-items: center;
+      font-size: 17px;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--surface-hover); }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      min-height: 42px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-hover); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) {
+      .nav-tabs { display: flex; }
+      .tab-btn { padding: 8px 16px; font-size: 13.5px; }
+    }
+    .tab-label-long { display: none; }
+    @media (min-width: 640px) {
+      .tab-label-short { display: none; }
+      .tab-label-long { display: inline; }
+    }
+
+    /* ===== 4. MAIN LAYOUT & GENERIC CARDS ===== */
+    main {
+      flex: 1;
+      padding-top: 16px;
+      padding-bottom: 28px;
+    }
+    .stack-lg > * + * { margin-top: 22px; }
+    .stack-md > * + * { margin-top: 14px; }
+    .stack-sm > * + * { margin-top: 10px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) {
+      .card { padding: 20px; }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    /* ===== 5. BADGES & CHIPS ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-text); border: 1px solid var(--primary-border); }
+    .badge-ok { background: var(--ok-soft); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .badge-bad { background: var(--bad-soft); color: var(--bad-text); border: 1px solid var(--bad-border); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .badge-muted { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+
+    /* ===== 6. BUTTONS ===== */
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .btn-neutral {
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .btn-neutral:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
+    .btn-surface {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-surface:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover:not(:disabled) { background: var(--ok-hover); }
+    .btn-bad { background: var(--bad); color: #fff; }
+    .btn-bad:hover:not(:disabled) { background: var(--bad-hover); }
+    .btn-bad-soft {
+      background: var(--bad-soft);
+      color: var(--bad-text);
+      border: 1px solid var(--bad-border);
+    }
+    .btn-warn-active {
+      background: #f59e0b;
+      color: #0f172a;
+      border: 1px solid #d97706;
+    }
+
+    /* ===== 7. MENU GRIDS ===== */
+    .grid-a, .grid-b {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid-a, .grid-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .grid-a { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .menu-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .menu-card:hover { border-color: var(--primary); }
+    .menu-card.reading:hover { border-color: var(--warn); }
+    .menu-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .menu-card h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .menu-card p {
+      font-size: 12.5px;
+      color: var(--text-3);
+      margin-top: 5px;
+    }
+    .menu-card-mix {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      border-color: transparent;
+    }
+    .menu-card-mix h3 { color: #fff; }
+    .menu-card-mix p { color: #dbeafe; }
+    .menu-card-mix .badge { background: rgba(255,255,255,0.2); color: #fff; border: 0; }
+    .menu-stat { font-size: 11.5px; font-weight: 700; color: var(--ok-text); }
+    .menu-stat.muted { color: var(--text-3); }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .menu-card-mix .progress-track { background: rgba(255,255,255,0.25); }
+    .menu-card-mix .progress-fill { background: #fff; }
+
+    /* ===== 8. SINGLE RUNNER ===== */
+    .runner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .runner-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+    .runner-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .util-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .runner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .runner-grid { grid-template-columns: minmax(0, 1fr) 260px; }
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .q-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .star-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+    }
+    .star-btn.active {
+      background: #fbbf24;
+      border-color: #d97706;
+      color: #0f172a;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .q-text { font-size: 17.5px; }
+    }
+    .err-u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      font-weight: 800;
+      color: var(--err-u);
+    }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .opts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 50px;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-mark {
+      margin-left: auto;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok-text);
+      opacity: 1;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-soft);
+      color: var(--bad-text);
+      opacity: 1;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--bad);
+      color: #fff;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.62;
+    }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .explain-box.ok { background: var(--ok-soft); border-color: var(--ok-border); }
+    .explain-box.bad { background: var(--bad-soft); border-color: var(--bad-border); }
+    .explain-head { font-weight: 800; margin-bottom: 4px; }
+    .explain-box.ok .explain-head { color: var(--ok-text); }
+    .explain-box.bad .explain-head { color: var(--bad-text); }
+    .explain-foot { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Sticky bottom bar on mobile for comfortable thumb reach */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 959px) {
+      .action-bar {
+        position: sticky;
+        bottom: 8px;
+        z-index: 30;
+        box-shadow: var(--shadow-md);
+      }
+    }
+    .action-bar-left { display: flex; gap: 8px; }
+    .action-main { min-width: 112px; }
+    .kbd-hint {
+      display: none;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 8px;
+    }
+    @media (min-width: 960px) { .kbd-hint { display: block; } }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Sidebar Number Map */
+    .map-card { padding: 14px; }
+    @media (min-width: 960px) {
+      .map-card { position: sticky; top: 126px; }
+    }
+    .map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .map-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-3);
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .map-btn {
+      position: relative;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+    }
+    .map-btn.ok { background: var(--ok); color: #fff; border-color: transparent; }
+    .map-btn.bad { background: var(--bad); color: #fff; border-color: transparent; }
+    .map-btn.skip { background: var(--warn-soft); color: var(--warn-text); border-color: var(--warn-border); }
+    .map-btn.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+    .map-btn.active:not(.ok):not(.bad):not(.skip) {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+    }
+    .map-star {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #fbbf24;
+      border: 1.5px solid var(--surface);
+    }
+    .map-legend {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+    /* Summary Panel */
+    .summary-card { border-color: var(--primary-border); }
+    .summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .score-boxes { display: flex; gap: 10px; }
+    .score-box {
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 82px;
+    }
+    .score-box.blue { background: var(--primary-soft); color: var(--primary-text); }
+    .score-box.green { background: var(--ok-soft); color: var(--ok-text); }
+    .score-val { font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .score-lbl { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .sum-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .sum-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .metric-pill {
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .metric-pill.ok { background: var(--ok-soft); color: var(--ok-text); }
+    .metric-pill.bad { background: var(--bad-soft); color: var(--bad-text); }
+    .metric-pill.warn { background: var(--warn-soft); color: var(--warn-text); }
+    .metric-pill.muted { background: var(--surface-2); color: var(--text-2); }
+    .wrong-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bad-soft);
+      border: 1px solid var(--bad-border);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .wrong-item-ans {
+      color: var(--ok-text);
+      font-weight: 800;
+      margin-top: 5px;
+    }
+    .wrong-item-exp {
+      color: var(--text-2);
+      margin-top: 3px;
+      font-size: 13px;
+    }
+
+    /* ===== 9. READING & CLOZE TEST ===== */
+    .warn-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .reading-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .reading-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    .passage-card { padding: 0; overflow: hidden; }
+    @media (min-width: 960px) {
+      .passage-card { position: sticky; top: 126px; }
+    }
+    .passage-head {
+      padding: 10px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .passage-head-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-2);
+    }
+    .passage-body {
+      padding: 16px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .passage-body p + p { margin-top: 12px; }
+    @media (min-width: 960px) {
+      .passage-body { max-height: 68vh; overflow-y: auto; }
+      #btnTogglePassage { display: none; }
+    }
+    .blank-pill {
+      display: inline-block;
+      padding: 0 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--blank-bg);
+      color: var(--blank-text);
+      font-weight: 800;
+      font-size: 0.9em;
+      line-height: 1.45;
+    }
+    .rd-q-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .rd-q-num { color: var(--primary-text); margin-right: 4px; }
+    .rd-opts { display: grid; gap: 8px; }
+    .rd-opt {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .rd-opt:hover:not(:disabled) { border-color: var(--primary-border); }
+    .rd-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .rd-opt.selected .opt-letter { background: var(--primary); color: #fff; }
+    .rd-opt.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok-text); opacity: 1; }
+    .rd-opt.correct .opt-letter { background: var(--ok); color: #fff; }
+    .rd-opt.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad-text); opacity: 1; }
+    .rd-opt.wrong .opt-letter { background: var(--bad); color: #fff; }
+    .rd-opt.dimmed { opacity: 0.62; }
+    .rd-exp {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .rd-exp b { color: var(--ok-text); }
+    .rd-submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rd-post-actions {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ===== 10. TAB 2: ANSWER KEYS (MOBILE CARDS + DESKTOP TABLE) ===== */
+    .key-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .key-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px; /* >= 16px prevents iOS Safari auto-zoom */
+    }
+    @media (min-width: 720px) {
+      .search-input { max-width: 340px; }
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .key-wrap { padding: 0; overflow: hidden; }
+    .key-head {
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .key-head h3 { font-size: 13.5px; font-weight: 800; color: var(--primary-text); }
+    .key-head span { font-size: 12px; font-weight: 600; color: var(--text-3); flex-shrink: 0; }
+
+    /* Responsive table -> stacked cards on phone */
+    .key-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .key-table thead {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      color: var(--text-3);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .key-table th { padding: 10px 14px; text-align: left; }
+    .key-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .key-table tr:last-child td { border-bottom: 0; }
+    .key-ans {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .key-kw { font-weight: 700; color: var(--ok-text); }
+    .key-exp { color: var(--text-2); }
+    .trap-tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--warn-soft);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    @media (max-width: 639px) {
+      .key-table thead { display: none; }
+      .key-table, .key-table tbody, .key-table tr, .key-table td { display: block; width: 100%; }
+      .key-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 10px;
+        align-items: center;
+      }
+      .key-table tr:last-child { border-bottom: 0; }
+      .key-table td { padding: 0; border: 0; }
+      .key-cell-q { grid-column: 1; font-weight: 800; }
+      .key-cell-ans { grid-column: 2; justify-self: end; }
+      .key-cell-kw { grid-column: 1 / -1; }
+      .key-cell-exp { grid-column: 1 / -1; font-size: 13px; }
+    }
+
+    /* ===== 11. TAB 3: PITFALLS & FLASHCARDS ===== */
+    .hero-notes {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-notes h2 { font-size: 17px; font-weight: 800; }
+    .hero-notes p { font-size: 13px; color: #dbeafe; margin-top: 4px; }
+
+    .notes-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-3);
+    }
+    .pitfalls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .pitfalls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pitfall-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--bad-text);
+      margin-bottom: 4px;
+    }
+    .pitfall-desc {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .fc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* Grid overlap so height expands dynamically without clipping Vietnamese text */
+    .flip-card { perspective: 900px; width: 100%; }
+    .flip-inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      min-height: 112px;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .flip-front {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+    }
+    .flip-card.learned .flip-front { border-color: var(--ok); }
+    .flip-front-text { font-size: 15px; font-weight: 800; color: var(--primary-text); }
+    .flip-hint { font-size: 11px; color: var(--text-3); margin-top: 6px; }
+    .flip-back {
+      background: var(--primary);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .fc-toggle-btn {
+      width: 100%;
+      min-height: 40px;
+      margin-top: 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .fc-toggle-btn.done {
+      background: var(--ok-soft);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    /* ===== 12. MODAL, TOAST, FOOTER ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-box h3 { font-size: 16px; font-weight: 800; }
+    .modal-box p { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      max-width: calc(100% - 28px);
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    html.dark .toast { background: #f1f5f9; color: #0f172a; }
+
+    .app-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .flip-card.flipped .flip-inner { transform: none; }
+      .flip-card.flipped .flip-front { display: none; }
+      .flip-card:not(.flipped) .flip-back { display: none; }
+      .flip-back { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">10</div>
+          <div style="min-width:0">
+            <h1 class="brand-title">Ôn Thi Tiếng Anh 10</h1>
+            <p class="brand-sub">Bản v2 • Siêu nhẹ Offline &amp; Tối ưu điện thoại</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="offline-dot">● Offline Ready</span>
+          <button id="themeToggle" type="button" class="icon-btn" title="Đổi chế độ Sáng/Tối" aria-label="Đổi chế độ Sáng/Tối">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Chuyển mục chính">
+        <button type="button" data-tab="quiz" class="tab-btn active">
+          <span aria-hidden="true">📝</span>
+          <span class="tab-label-short">Luyện đề</span>
+          <span class="tab-label-long">Luyện Trắc Nghiệm</span>
+        </button>
+        <button type="button" data-tab="keys" class="tab-btn">
+          <span aria-hidden="true">🔑</span>
+          <span class="tab-label-short">Đáp án</span>
+          <span class="tab-label-long">Tra Cứu Đáp Án Đề Gốc</span>
+        </button>
+        <button type="button" data-tab="notes" class="tab-btn">
+          <span aria-hidden="true">⚡</span>
+          <span class="tab-label-short">Sổ tay</span>
+          <span class="tab-label-long">Sổ Tay Bẫy &amp; Flashcards</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: LUYỆN TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel stack-lg">
+
+      <!-- VIEW 1A: MENU CHỌN BÀI -->
+      <div id="quizMenu" class="stack-lg">
+        <div class="stack-sm">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Nhóm A — Câu hỏi lẻ</h2>
+              <p class="section-desc">Chọn đáp án → bấm <b>Trả lời</b> → chấm điểm &amp; <b>hiện giải thích ngay</b> → bấm <b>Tiếp theo</b>.</p>
+            </div>
+            <span class="badge badge-ok">✓ Hiện đáp án từng câu</span>
+          </div>
+          <div id="groupAGrid" class="grid-a"></div>
+        </div>
+
+        <div class="stack-sm">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Nhóm B — Reading &amp; Cloze Test</h2>
+              <p class="section-desc">Đọc đoạn văn và chọn toàn bộ câu liên quan, sau đó bấm <b>Nộp bài đọc</b> để chấm cùng lúc.</p>
+            </div>
+            <span class="badge badge-warn">⚠ Nộp cả bài mới hiện đáp án</span>
+          </div>
+          <div id="groupBGrid" class="grid-b"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 1B: LÀM BÀI CÂU HỎI LẺ -->
+      <div id="singleRunner" class="hidden stack-md">
+        <div class="card stack-sm">
+          <div class="runner-top">
+            <div class="runner-title-group">
+              <button type="button" id="btnBackMenu1" class="btn btn-sm btn-neutral">← Chọn bài</button>
+              <h3 id="singleTitle" class="runner-title"></h3>
+            </div>
+            <div class="stats-row">
+              <span class="badge badge-ok">✓ Đúng: <span id="stCorrect">0</span></span>
+              <span class="badge badge-bad">✗ Sai: <span id="stWrong">0</span></span>
+              <span class="badge badge-muted">⏭ Bỏ qua: <span id="stSkip">0</span></span>
+              <span id="stOverallBadge" class="badge badge-primary hidden">Toàn bộ: 0/0</span>
+            </div>
+          </div>
+
+          <div id="filterBanner" class="filter-banner hidden">
+            <span id="filterBannerText"></span>
+            <button type="button" id="btnClearFilter" class="btn btn-sm btn-surface">Bỏ bộ lọc</button>
+          </div>
+
+          <div class="progress-track" aria-label="Tiến độ phần đang hiển thị">
+            <div id="singleProgressBar" class="progress-fill" style="width:0%"></div>
+          </div>
+
+          <div class="util-bar">
+            <button type="button" id="btnShuffle" class="btn btn-sm btn-neutral">🔀 Xáo trộn</button>
+            <button type="button" id="btnOnlyStar" class="btn btn-sm btn-neutral">⭐ Đã đánh dấu (<span id="stStarCount">0</span>)</button>
+            <button type="button" id="btnOnlyWrong" class="btn btn-sm btn-bad-soft">✗ Lọc câu sai (<span id="stWrongTotal">0</span>)</button>
+            <button type="button" id="btnRetryWrongNow" class="btn btn-sm btn-neutral hidden">↺ Mở lại câu sai</button>
+            <button type="button" id="btnResetSection" class="btn btn-sm btn-neutral">🗑️ Làm lại phần này</button>
+          </div>
+        </div>
+
+        <div id="singlePlayArea" class="runner-grid">
+          <div>
+            <div id="singleCard" class="card">
+              <div class="q-meta">
+                <div class="q-meta-left">
+                  <span id="sqIndex" class="badge badge-primary">Câu 1/1</span>
+                  <span id="sqStatus" class="badge hidden"></span>
+                </div>
+                <button type="button" id="btnStarQ" class="star-btn" title="Đánh dấu câu khó" aria-label="Đánh dấu câu khó">☆</button>
+              </div>
+
+              <div id="sqBody">
+                <p id="sqText" class="q-text"></p>
+                <div id="sqOptions" class="opts-grid"></div>
+                <div id="sqExplainBox" class="explain-box hidden">
+                  <div id="sqExplainHead" class="explain-head"></div>
+                  <div id="sqExplainBody"></div>
+                  <div class="explain-foot">
+                    <button type="button" id="btnRedoCurrent" class="btn btn-sm btn-surface">↺ Chọn lại câu này</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="sqEmpty" class="empty-state hidden">
+                <p id="sqEmptyMsg">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>
+                <button type="button" id="btnEmptyClearFilter" class="btn btn-primary btn-sm">Hiển thị lại tất cả câu</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <div class="action-bar-left">
+                <button type="button" id="btnPrevQ" class="btn btn-surface">← Trước</button>
+                <button type="button" id="btnSkipQ" class="btn btn-neutral">Bỏ qua</button>
+              </div>
+              <button type="button" id="btnMainAction" class="btn btn-primary action-main" disabled>Trả lời</button>
+            </div>
+            <p class="kbd-hint">Phím tắt: A/B/C/D chọn đáp án • Enter để Trả lời / Tiếp theo • ← / → chuyển câu • S gắn sao</p>
+          </div>
+
+          <aside class="card map-card" aria-label="Bảng ô số câu hỏi">
+            <div class="map-head">
+              <h4 id="sqMapTitle" class="map-title">Bảng câu hỏi</h4>
+              <span id="sqMapCount" style="font-size:12px;font-weight:800;color:var(--primary-text)">0/0</span>
+            </div>
+            <div id="sqMap" class="map-grid"></div>
+            <div class="map-legend">
+              <span class="legend-item"><i class="dot" style="background:var(--ok)"></i> Đúng</span>
+              <span class="legend-item"><i class="dot" style="background:var(--bad)"></i> Sai</span>
+              <span class="legend-item"><i class="dot" style="background:var(--primary)"></i> Đang xem</span>
+              <span class="legend-item"><i class="dot" style="background:#f59e0b"></i> Bỏ qua</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Summary Panel -->
+        <div id="singleSummary" class="card summary-card hidden stack-md">
+          <div class="summary-head">
+            <div>
+              <h3 style="font-size:19px;font-weight:800;color:var(--primary-text)">Tổng kết phần luyện tập</h3>
+              <p id="sumSubTitle" style="font-size:12.5px;color:var(--text-3);margin-top:3px"></p>
+            </div>
+            <div class="score-boxes">
+              <div class="score-box blue">
+                <div id="sumScore10" class="score-val">0.0</div>
+                <div class="score-lbl">Điểm / 10</div>
+              </div>
+              <div class="score-box green">
+                <div id="sumPct" class="score-val">0%</div>
+                <div class="score-lbl">Tỷ lệ đúng</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sum-metrics">
+            <div class="metric-pill ok">Đúng: <span id="sumC">0</span></div>
+            <div class="metric-pill bad">Sai: <span id="sumW">0</span></div>
+            <div class="metric-pill warn">Bỏ qua: <span id="sumS">0</span></div>
+            <div class="metric-pill muted">Chưa làm: <span id="sumU">0</span></div>
+          </div>
+
+          <div id="sumWrongList" class="stack-sm"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" id="btnSumRetryWrong" class="btn btn-bad">↺ Làm lại các câu sai</button>
+            <button type="button" id="btnSumReset" class="btn btn-neutral">Làm lại cả phần</button>
+            <button type="button" id="btnSumBackMenu" class="btn btn-primary">← Về danh sách bài</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 1C: LÀM BÀI READING & CLOZE TEST -->
+      <div id="readingRunner" class="hidden stack-md">
+        <div class="card runner-top">
+          <div class="runner-title-group">
+            <button type="button" id="btnBackMenu2" class="btn btn-sm btn-neutral">← Chọn bài</button>
+            <h3 id="rdTitle" class="runner-title"></h3>
+          </div>
+          <div class="stats-row">
+            <span id="rdPickBadge" class="badge badge-primary">Đã chọn 0/0</span>
+            <span id="rdScoreBadge" class="badge badge-ok hidden"></span>
+          </div>
+        </div>
+
+        <div class="warn-banner">
+          <span aria-hidden="true">⚠️</span>
+          <span>Dạng bài đọc nhiều câu liên quan — không hiện đáp án từng câu ngay. Hãy chọn đủ các câu rồi bấm <b>Nộp bài đọc</b> để chấm điểm và xem giải thích.</span>
+        </div>
+
+        <div class="reading-grid">
+          <div class="card passage-card">
+            <div class="passage-head">
+              <span class="passage-head-title">📖 Đoạn văn / Tài liệu</span>
+              <button type="button" id="btnTogglePassage" class="btn btn-sm btn-surface">Thu gọn</button>
+            </div>
+            <div id="rdPassageBody" class="passage-body"></div>
+          </div>
+
+          <div class="stack-md">
+            <div id="rdQuestions" class="stack-sm"></div>
+
+            <div class="card rd-submit-bar">
+              <button type="button" id="btnSubmitReading" class="btn btn-primary" style="width:100%">Nộp bài đọc</button>
+              <div id="rdPostActions" class="rd-post-actions hidden">
+                <button type="button" id="btnRetryReading" class="btn btn-neutral">↺ Làm lại bài đọc này</button>
+                <button type="button" id="btnNextReading" class="btn btn-ok">Bài đọc tiếp theo →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TRA CỨU ĐÁP ÁN ĐỀ GỐC ==================== -->
+    <section id="tab-keys" class="tab-panel hidden stack-md">
+      <div class="card stack-md">
+        <div class="key-toolbar">
+          <div>
+            <h2 class="section-title">Tra Cứu Đáp Án Đề Gốc (Đã Double-Check)</h2>
+            <p class="section-desc">Các mục có nhãn <span class="trap-tag">Hay nhầm</span> là các bẫy học sinh rất dễ khoanh sai trên giấy.</p>
+          </div>
+          <input id="keySearch" type="search" class="search-input" placeholder="Tìm số câu / từ khóa (vd: must, 15, turn down)..." aria-label="Tìm kiếm đáp án" />
+        </div>
+        <div id="keyFilterPills" class="pill-row"></div>
+      </div>
+
+      <div class="card key-wrap">
+        <div class="key-head">
+          <h3 id="keyTitle"></h3>
+          <span id="keyCount"></span>
+        </div>
+        <table class="key-table">
+          <thead>
+            <tr>
+              <th style="width:92px">Câu</th>
+              <th style="width:110px">Đáp án</th>
+              <th style="width:230px">Từ khóa / Cấu trúc</th>
+              <th>Giải thích ngắn gọn</th>
+            </tr>
+          </thead>
+          <tbody id="keyTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SỔ TAY BẪY & FLASHCARDS ==================== -->
+    <section id="tab-notes" class="tab-panel hidden stack-lg">
+      <div class="hero-notes">
+        <h2>Sổ Tay Bẫy &amp; Flashcards Ghi Nhớ Nhanh</h2>
+        <p>Tổng hợp các điểm ngữ pháp và từ vựng dễ nhầm nhất từ bộ đề ôn tập. Chạm vào từng thẻ flashcard để lật xem nghĩa.</p>
+      </div>
+
+      <div class="stack-sm">
+        <h3 class="notes-label">⚠️ Các bẫy ngữ pháp &amp; từ vựng cần thuộc nằm lòng</h3>
+        <div id="pitfallsGrid" class="pitfalls-grid"></div>
+      </div>
+
+      <div class="stack-sm">
+        <div class="section-head">
+          <h3 class="notes-label">🗂️ Flashcards Lật Mặt (<span id="fcLearnedCount">0</span>/<span id="fcTotalCount">0</span> đã thuộc)</h3>
+          <span style="font-size:12px;color:var(--text-3)">Chạm thẻ để lật</span>
+        </div>
+        <div id="flashcardsGrid" class="fc-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMsg"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel" class="btn btn-sm btn-neutral">Hủy</button>
+        <button type="button" id="modalOk" class="btn btn-sm btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    Ôn Thi Tiếng Anh 10 (v2) — Chạy 100% offline không cần CDN • Tự lưu tiến độ trên trình duyệt. Chúc bạn làm bài thật tốt!
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. NGÂN HÀNG CÂU HỎI LẺ (ĐÃ DOUBLE-CHECK 100% SO VỚI ĐỀ GỐC)
+       ========================================================================= */
+    const SINGLE_BANKS = {
+      part1: {
+        title: 'Revision Part 1: Hiện tại, Tương lai & Modal Verbs',
+        desc: '23 câu chuẩn về thì, câu hỏi đuôi, động từ khuyết thiếu & giả định cách.',
+        items: [
+          { id: 'p1_1', q: 'Despite playing under strength, the village team ___ beat their rivals.', opts: ['could', 'were able to', 'couldn’t', 'weren’t able to'], ans: 1, exp: 'Thành tựu cụ thể xảy ra 1 lần trong quá khứ dùng "was/were able to", không dùng "could".' },
+          { id: 'p1_2', q: 'She had to do the shopping for her neighbour, ___ she?', opts: ['didn’t', 'hadn’t', 'does', 'isn’t'], ans: 0, exp: '"had to" là quá khứ đơn → câu hỏi đuôi dùng "didn’t".' },
+          { id: 'p1_3', q: 'He daren’t ___ his boss for a rise just now.', opts: ['asking', 'be asking', 'to ask', 'ask'], ans: 3, exp: '"daren’t" là động từ khuyết thiếu → theo sau là V nguyên mẫu không "to".' },
+          { id: 'p1_4', q: 'I’ll hand over all my files to my assistant before I ___.', opts: ['am leaving', 'leave', 'will leave', 'shall leave'], ans: 1, exp: 'Mệnh đề trạng ngữ chỉ thời gian (before/after/when) dùng thì hiện tại đơn để chỉ tương lai.' },
+          { id: 'p1_5', q: 'By the time Bernard’s daughter graduates, ___ retired.', opts: ['he', 'he has', 'he’ll being', 'he’ll have'], ans: 3, exp: 'Cấu trúc: By the time + HTĐ, S + will have + V3 (tương lai hoàn thành).' },
+          { id: 'p1_6', q: 'How long has the property ___ to your family?', opts: ['belonged', 'belonging', 'belongs', 'been belonging'], ans: 0, exp: '"belong" là động từ chỉ trạng thái, không chia ở thì tiếp diễn.' },
+          { id: 'p1_7', q: 'Buy me a newspaper on your way back, ___?', opts: ['do you', 'will you', 'have you', 'don’t you'], ans: 1, exp: 'Câu hỏi đuôi của câu mệnh lệnh khẳng định là "will you?".' },
+          { id: 'p1_8', q: 'The noise was so loud that we all ___ wear ear-protectors.', opts: ['must', 'have to', 'should', 'had to'], ans: 3, exp: 'Nghĩa vụ bắt buộc trong quá khứ dùng "had to".' },
+          { id: 'p1_9', q: 'This time next year ___ chief translator to the French UN delegation.', opts: ['he is', 'he’ll being', 'he’ll be', 'he’s being'], ans: 2, exp: '"be" là động từ trạng thái nên không dùng "he’ll being", chỉ dùng "he’ll be".' },
+          { id: 'p1_10', q: 'It is essential that all top security documents ___ be stamped CONFIDENTIAL.', opts: ['should', 'must', 'will', 'may'], ans: 0, exp: 'Cấu trúc giả định: It is essential that S + (should) + V nguyên mẫu.' },
+          { id: 'p1_11', q: 'I suggest Andrea ___ in touch with the organisers.', opts: ['should get', 'to get', 'getting', 'should getting'], ans: 0, exp: 'Cấu trúc: suggest + (that) + S + (should) + V nguyên mẫu.' },
+          { id: 'p1_12', q: 'According to ___ surveys, the majority of Britons are in favour of the monarchy.', opts: ['the most', 'most', 'most of', 'the most of'], ans: 1, exp: '"most + danh từ số nhiều" khi nói chung.' },
+          { id: 'p1_13', q: 'The four men who successfully retraced Sir Ernest Shackleton’s open-boat voyage across ___ Ocean are resting on South Georgia.', opts: ['Southern', 'a Southern', 'the', 'the Southern'], ans: 3, exp: 'Tên đại dương luôn đi kèm mạo từ "the": the Southern Ocean.' },
+          { id: 'p1_14', q: 'You ___ continue. You’ve made your point clearly enough already.', opts: ['needn’t', 'mustn’t', 'don’t have', 'won’t'], ans: 0, exp: 'Không cần thiết dùng "needn’t" ("don’t have" thiếu "to").' },
+          { id: 'p1_15', q: 'Let’s get the house cleared up before he ___.', opts: ['is arriving', 'arrives', 'will arrive', 'arrived'], ans: 1, exp: 'Mệnh đề thời gian sau "before" chia hiện tại đơn.' },
+          { id: 'p1_16', q: 'In my opinion, the government should ___ action.', opts: ['to take', 'taking', 'take', 'have take'], ans: 2, exp: '"should + V nguyên mẫu" (take action = hành động).' },
+          { id: 'p1_17', q: 'Since 1997 my department’s work ___ built up considerably.', opts: ['was', 'have', 'is', 'has'], ans: 3, exp: '"work" là danh từ không đếm được + "Since 1997" → hiện tại hoàn thành số ít "has built up".' },
+          { id: 'p1_18', q: 'The bill had already been paid, so I ___ to do it.', opts: ['hadn’t', 'didn’t need', 'needn’t', 'haven’t'], ans: 1, exp: 'Có "to do" phía sau nên phải chọn "didn’t need" (không dùng "needn’t + to V").' },
+          { id: 'p1_19', q: 'Only ___ research has been carried out in this field.', opts: ['a little', 'a few', 'few', 'not much'], ans: 0, exp: '"research" không đếm được, đi với cụm "only a little".' },
+          { id: 'p1_20', q: 'It’s 4 p.m. Marc ___ have arrived in Istanbul by now.', opts: ['would', 'can', 'should', 'ought'], ans: 2, exp: '"should have + V3" = suy đoán khả năng cao theo lịch trình ("ought" thiếu "to").' },
+          { id: 'p1_21', q: 'If Molly ___ to her guns, she’ll probably get what she wants.', opts: ['will stick', 'would stick', 'stuck', 'sticks'], ans: 3, exp: 'Câu điều kiện loại 1: If + HTĐ, S + will + V.' },
+          { id: 'p1_22', q: 'By December Tim ___ enough to buy a mountain bike.', opts: ['saves', 'will have saved', 'has saved', 'will be saving'], ans: 1, exp: '"By + mốc thời gian tương lai" → chia tương lai hoàn thành (will have saved).' },
+          { id: 'p1_23', q: '___ anyone object, the plan will be reconsidered.', opts: ['If', 'Do', 'Should', 'Might'], ans: 2, exp: 'Đảo ngữ câu điều kiện loại 1: Should + S + V nguyên mẫu.' }
+        ]
+      },
+      part2: {
+        title: 'Revision Part 2: Quá khứ, V-ing/to V, Bị động, Điều kiện & Wish',
+        desc: '22 câu trọng tâm về danh động từ, động từ nguyên mẫu, bị động và câu ước.',
+        items: [
+          { id: 'p2_1', q: 'We regret ___ you that you have exceeded your overdraft facility.', opts: ['to inform', 'informing', 'to tell to', 'telling'], ans: 0, exp: '"regret + to V" = lấy làm tiếc khi phải thông báo điều không vui.' },
+          { id: 'p2_2', q: 'Why don’t you try ___ the key anti-clockwise?', opts: ['to turn', 'on turning', 'turning', 'turn'], ans: 2, exp: '"try + V-ing" = thử nghiệm một cách làm mới.' },
+          { id: 'p2_3', q: 'The company’s apology ___ regarded as an exercise in damage limitation.', opts: ['were', 'was', 'would', 'had'], ans: 1, exp: 'Chủ ngữ "The company’s apology" số ít → dùng bị động "was regarded".' },
+          { id: 'p2_4', q: 'We don’t allow ___ in the classrooms.', opts: ['that people smoke', 'smoke', 'people to smoke', 'to smoking'], ans: 2, exp: 'Cấu trúc: allow + sb + to V (allow + V-ing nếu không có tân ngữ).' },
+          { id: 'p2_5', q: 'The accused denied ___ in the vicinity of the murder scene.', opts: ['to have ever been', 'have ever been', 'having been ever', 'ever having been'], ans: 3, exp: '"deny + V-ing"; trạng từ "ever" đứng trước danh động từ hoàn thành "having been".' },
+          { id: 'p2_6', q: 'Why don’t you do what you’re told, instead of ___ such a song and dance about it?', opts: ['to make', 'making', 'made', 'make'], ans: 1, exp: 'Sau giới từ "instead of" luôn dùng V-ing.' },
+          { id: 'p2_7', q: 'The children ___ to stay up late.', opts: ['don’t allow', 'aren’t let', 'aren’t allowed', 'would rather'], ans: 2, exp: 'Dạng bị động dùng "be allowed to V" (không dùng bị động "be let to V").' },
+          { id: 'p2_8', q: 'I rashly posted the parcel without ___ it.', opts: ['weighing', 'weigh', 'weighed', 'to weigh'], ans: 0, exp: 'Sau giới từ "without" dùng V-ing.' },
+          { id: 'p2_9', q: 'I suppose you just went to the disco ___ improve your conversational skills!', opts: ['so as', 'for', 'in order to', 'too'], ans: 2, exp: 'Chỉ mục đích dùng "in order to + V" ("so as" thiếu "to").' },
+          { id: 'p2_10', q: 'He wasn’t responsible. He wasn’t ___.', opts: ['blame', 'to blame', 'blaming', 'for blame'], ans: 1, exp: 'Thành ngữ: "be to blame" = chịu trách nhiệm / đáng trách.' },
+          { id: 'p2_11', q: 'What a dangerous thing to do! You ___ have been killed!', opts: ['may', 'can', 'must', 'might'], ans: 3, exp: '"might have + V3" = suýt nữa đã xảy ra trong quá khứ (nhưng may là không).' },
+          { id: 'p2_12', q: 'For the rest of his life he lived in fear of ___ tracked down.', opts: ['having', 'be', 'being', 'been'], ans: 2, exp: 'Danh động từ bị động sau giới từ "of": being + V3.' },
+          { id: 'p2_13', q: 'All that rubbish will have to be ___ at once.', opts: ['get rid of', 'got rid of', 'got rid', 'getting rid of'], ans: 1, exp: 'Bị động của cụm động từ "get rid of" là "be got rid of".' },
+          { id: 'p2_14', q: 'You’ll get a free month’s subscription, ___ you renew your membership by the end of January.', opts: ['unless', 'however', 'were', 'provided'], ans: 3, exp: '"provided (that)" = với điều kiện là / miễn là.' },
+          { id: 'p2_15', q: 'By the time I applied, all the holiday vouchers ___ used up.', opts: ['had been', 'have been', 'was', 'are'], ans: 0, exp: 'By the time + QKĐ, vế chính chia bị động QKHT (had been + V3).' },
+          { id: 'p2_16', q: 'I felt as if I ___ a confidence.', opts: ['have betrayed', 'would betray', 'had betrayed', 'am betraying'], ans: 2, exp: '"felt as if" diễn tả điều trái ngược quá khứ → lùi về QKHT.' },
+          { id: 'p2_17', q: 'I wish I ___ more about the logistics of the expedition.', opts: ['would know', 'knew', 'know', 'can know'], ans: 1, exp: 'Ước cho hiện tại + động từ trạng thái "know" → quá khứ đơn.' },
+          { id: 'p2_18', q: '___ bread is regarded by some as a therapeutic activity.', opts: ['To make', 'Made', 'Making', 'Having made'], ans: 2, exp: 'Danh động từ (V-ing) đứng đầu câu làm chủ ngữ.' },
+          { id: 'p2_19', q: 'It’s time she ___ promotion, in my view.', opts: ['get', 'got', 'will get', 'have got'], ans: 1, exp: 'Cấu trúc: It’s time + S + V2/ed.' },
+          { id: 'p2_20', q: 'The candidate ___ to have withdrawn her application.', opts: ['claimed', 'said', 'denied', 'reported'], ans: 0, exp: 'Cấu trúc: claim + to have V3.' },
+          { id: 'p2_21', q: 'There’s nothing I like more than ___ for a brisk walk along the seashore.', opts: ['go', 'out', 'walking', 'going'], ans: 3, exp: 'Cụm "go for a walk" + cấu trúc "like doing sth more than doing sth".' },
+          { id: 'p2_22', q: 'How can you waste all that money on ___?', opts: ['gamble', 'to gamble', 'gambling', 'the gamble'], ans: 2, exp: 'Sau giới từ "on" dùng danh động từ (V-ing).' }
+        ]
+      },
+      phrasal: {
+        title: 'Phrasal Verbs tổng hợp (35 câu)',
+        desc: 'Đủ 15 câu Phần A (1–15) và 20 câu (41–60) từ đề ôn tập.',
+        items: [
+          { id: 'pv_1', q: 'The organisers had to ___ the outdoor screening because of the storm. No replacement date was planned.', opts: ['bring up', 'call off', 'look after', 'hand in'], ans: 1, exp: '"call off" = hủy bỏ hoàn toàn (không có lịch dời).' },
+          { id: 'pv_2', q: 'I didn’t know what “summit” meant, so I decided to ___ it ___ in a dictionary.', opts: ['take – up', 'bring – up', 'give – up', 'look – up'], ans: 3, exp: '"look up" = tra cứu (từ điển, thông tin).' },
+          { id: 'pv_3', q: 'The club moved the meeting from Tuesday to Friday. It had to ___ the meeting until then.', opts: ['put off', 'turn down', 'take over', 'give away'], ans: 0, exp: '"put off" = trì hoãn, dời sang ngày khác.' },
+          { id: 'pv_4', q: 'Lan found an old cinema ticket by chance while looking through a box. She ___ it in an old envelope.', opts: ['gave away', 'took after', 'came across', 'looked into'], ans: 2, exp: '"come across" = tình cờ tìm thấy / bắt gặp.' },
+          { id: 'pv_5', q: 'At 6 a.m., our group ___ for the mountain village to get there before noon.', opts: ['settled down', 'set off', 'turned down', 'gave in'], ans: 1, exp: '"set off" = khởi hành.' },
+          { id: 'pv_6', q: 'The bus ___ halfway to the campsite, so we had to wait for a mechanic.', opts: ['went ahead', 'broke down', 'took off', 'showed up'], ans: 1, exp: '"break down" = bị hỏng hóc (xe cộ, máy móc).' },
+          { id: 'pv_7', q: 'We couldn’t print the last poster because we had ___ ink and there was none left.', opts: ['looked forward to', 'caught up with', 'run out of', 'put up with'], ans: 2, exp: '"run out of" = hết sạch, cạn kiệt.' },
+          { id: 'pv_8', q: 'Minh was offered a role in the play, but he ___ it ___ because he was too busy.', opts: ['put – on', 'handed – out', 'took – over', 'turned – down'], ans: 3, exp: '"turn down" = từ chối (lời mời, đề nghị).' },
+          { id: 'pv_9', q: 'Can you ___ my dog and feed it while I’m away this weekend?', opts: ['get over', 'take after', 'look into', 'look after'], ans: 3, exp: '"look after" = chăm sóc.' },
+          { id: 'pv_10', q: 'Please ___ with your work while I answer the phone.', opts: ['take up', 'carry on', 'put off', 'drop out'], ans: 1, exp: '"carry on" = tiếp tục.' },
+          { id: 'pv_11', q: 'The school wants to ___ a new film club because no such club exists yet.', opts: ['look up', 'take down', 'run into', 'set up'], ans: 3, exp: '"set up" = thành lập.' },
+          { id: 'pv_12', q: 'The staff will ___ the cause of the projector fault before they decide how to fix it.', opts: ['bring back', 'hand out', 'look into', 'give up'], ans: 2, exp: '"look into" = điều tra, xem xét kỹ.' },
+          { id: 'pv_13', q: 'You need to ___ your application form to the secretary by Monday.', opts: ['turn on', 'take after', 'come across', 'hand in'], ans: 3, exp: '"hand in" = nộp (bài, đơn).' },
+          { id: 'pv_14', q: 'My sister has decided to ___ photography as a hobby this year.', opts: ['cut down on', 'get over', 'put up with', 'take up'], ans: 3, exp: '"take up" = bắt đầu một sở thích mới.' },
+          { id: 'pv_15', q: 'I haven’t arrived yet, but I’ll call you as soon as I ___ at the venue.', opts: ['look out', 'give in', 'break down', 'turn up'], ans: 3, exp: '"turn up" = xuất hiện, đến nơi.' },
+          { id: 'pv_41', q: 'Doctors warn that regularly staying up past midnight can ___ a serious sleep debt that takes weeks to recover from.', opts: ['put off', 'bring about', 'take over', 'turn down'], ans: 1, exp: '"bring about" = gây ra, dẫn đến.' },
+          { id: 'pv_42', q: 'After fainting during the morning assembly, the teenager slowly ___ when the school nurse applied a cold compress.', opts: ['came round', 'got over', 'passed out', 'went off'], ans: 0, exp: '"come round" = tỉnh lại sau khi ngất.' },
+          { id: 'pv_43', q: 'Patients suffering from severe insomnia are strongly advised to ___ caffeine and sugary energy drinks after 3 p.m.', opts: ['come up with', 'look forward to', 'cut down on', 'put up with'], ans: 2, exp: '"cut down on" = cắt giảm.' },
+          { id: 'pv_44', q: 'Because of sudden heavy fog in the mountain valley, the rescue team had to ___ the night expedition until dawn.', opts: ['carry out', 'set off', 'take up', 'call off'], ans: 3, exp: 'Trong 4 lựa chọn, chỉ "call off" (hủy/dừng chuyến đi đêm) hợp nghĩa. Lưu ý: về sắc thái chuẩn, khi có mốc "until dawn" động từ chính xác hơn thường là "put off" (hoãn lại), còn "call off" dùng cho hủy hẳn.' },
+          { id: 'pv_45', q: 'During the trek across the frozen plateau, our water supplies began to ___, forcing us to melt clean snow.', opts: ['run out', 'break down', 'give away', 'wear out'], ans: 0, exp: '"run out" = cạn kiệt.' },
+          { id: 'pv_46', q: 'Although she was exhausted near the steep summit, Mina refused to ___ and pushed on until she reached the camp.', opts: ['set out', 'give in', 'take off', 'turn up'], ans: 1, exp: '"give in" = đầu hàng, bỏ cuộc.' },
+          { id: 'pv_47', q: 'When the renowned wildlife photographer ___ at the remote rainforest lodge, the guests gathered eagerly to hear his stories.', opts: ['made up', 'took after', 'turned up', 'went through'], ans: 2, exp: '"turn up" = xuất hiện, tới nơi.' },
+          { id: 'pv_48', q: 'I tried to wave to the man across the square, only to realize I had ___ him ___ with an old classmate.', opts: ['told / off', 'let / down', 'put / away', 'mixed / up'], ans: 3, exp: '"mix sb up with sb" = nhầm lẫn ai với ai.' },
+          { id: 'pv_49', q: 'It took the young athlete nearly six months to ___ the severe ankle injury she sustained during the regional finals.', opts: ['get over', 'go over', 'take over', 'pull over'], ans: 0, exp: '"get over" = hồi phục (khỏi bệnh/chấn thương).' },
+          { id: 'pv_50', q: 'The documentary filmmaker spent three years in Madagascar ___ research on rare nocturnal primates.', opts: ['bringing up', 'carrying out', 'putting out', 'taking on'], ans: 1, exp: '"carry out research" = tiến hành nghiên cứu.' },
+          { id: 'pv_51', q: 'Screen addiction among adolescents often ___ a noticeable decline in face-to-face communication skills.', opts: ['results from', 'accounts for', 'results in', 'stands for'], ans: 2, exp: '"result in" = dẫn đến, gây ra (ngược với "result from").' },
+          { id: 'pv_52', q: 'When the fire alarm ___ in the middle of the night, all guests evacuated the hotel calmly via the emergency stairs.', opts: ['put out', 'broke out', 'turned off', 'went off'], ans: 3, exp: '"go off" = chuông báo cháy/báo thức reo.' },
+          { id: 'pv_53', q: 'Even when faced with unexpected technical failures on stage, the veteran host managed to ___ the live broadcast smoothly.', opts: ['carry off', 'call for', 'drop out of', 'fall behind'], ans: 0, exp: '"carry off" = thực hiện trót lọt việc khó.' },
+          { id: 'pv_54', q: 'Many travellers are ___ traditional noisy nightclubs in favour of peaceful stargazing tours in national parks.', opts: ['looking up to', 'turning away from', 'catching up with', 'getting away with'], ans: 1, exp: '"turn away from" = quay lưng với / tránh xa.' },
+          { id: 'pv_55', q: 'Before signing up for the extreme kayaking course, beginners must ___ a detailed medical questionnaire.', opts: ['hand in', 'take in', 'fill in', 'break in'], ans: 2, exp: '"fill in" = điền vào biểu mẫu/bảng hỏi.' },
+          { id: 'pv_56', q: 'The sudden drop in temperature after sunset ___ a thick layer of mist over the glassy lake.', opts: ['called off', 'took over', 'gave off', 'brought on'], ans: 3, exp: '"bring on" = gây ra, mang lại.' },
+          { id: 'pv_57', q: 'Despite his initial stage fright, the contestant quickly ___ his nerves and delivered an impressive monologue.', opts: ['got over', 'put across', 'took down', 'went through'], ans: 0, exp: '"get over" = vượt qua (cảm giác lo lắng/sợ hãi).' },
+          { id: 'pv_58', q: 'Scientists are still trying to ___ why certain viral infections trigger narcolepsy in genetically susceptible individuals.', opts: ['make out', 'work out', 'rule out', 'point out'], ans: 1, exp: '"work out" = tìm ra lời giải / nguyên nhân.' },
+          { id: 'pv_59', q: 'If you keep ___ your medical check-up, a minor condition could develop into a chronic problem.', opts: ['taking off', 'setting off', 'putting off', 'seeing off'], ans: 2, exp: '"put off" = trì hoãn.' },
+          { id: 'pv_60', q: 'The tour guide warned us not to ___ the marked forest trail after dark, as it is easy to lose our bearings.', opts: ['stem from', 'recover from', 'benefit from', 'stray from'], ans: 3, exp: '"stray from" = đi chệch khỏi lối mòn.' }
+        ]
+      },
+      colloc: {
+        title: 'Collocations & Cụm cố định (61–80)',
+        desc: '20 câu cụm từ cố định chuẩn xác từ phiếu ôn tập.',
+        items: [
+          { id: 'cl_61', q: 'Maintaining a ___ sleep routine—going to bed and waking up at the same time daily—is essential for circadian health.', opts: ['consistent', 'persistent', 'insistent', 'resistant'], ans: 0, exp: '"consistent routine" = thói quen đều đặn, nhất quán.' },
+          { id: 'cl_62', q: 'Although there is currently no known ___ for narcolepsy, targeted medication allows patients to lead productive lives.', opts: ['heal', 'cure', 'remedy', 'recovery'], ans: 1, exp: '"cure for sth" = cách chữa trị dứt điểm cho bệnh.' },
+          { id: 'cl_63', q: 'Public health experts have ___ growing concern about the impact of blue light exposure on teenagers’ sleep architecture.', opts: ['declared', 'announced', 'expressed', 'pronounced'], ans: 2, exp: '"express concern" = bày tỏ sự lo ngại.' },
+          { id: 'cl_64', q: 'Excessive use of smartphones before bedtime can ___ a detrimental effect on both sleep quality and academic performance.', opts: ['make', 'do', 'take', 'have'], ans: 3, exp: '"have an effect on" = có tác động đến.' },
+          { id: 'cl_65', q: 'Night safaris ___ visitors a rare opportunity to observe elusive nocturnal species in their natural habitat.', opts: ['offer', 'deliver', 'supply', 'present'], ans: 0, exp: '"offer sb an opportunity" = mang lại cho ai cơ hội.' },
+          { id: 'cl_66', q: 'Travelling to remote destinations off-season helps ___ the pressure of overtourism on fragile local ecosystems.', opts: ['soften', 'ease', 'weaken', 'loosen'], ans: 1, exp: '"ease the pressure" = giảm bớt áp lực.' },
+          { id: 'cl_67', q: 'Following her doctor’s advice, the patient started ___ short scheduled naps every afternoon to combat daytime drowsiness.', opts: ['making', 'doing', 'taking', 'getting'], ans: 2, exp: '"take a nap" = chợp mắt / ngủ trưa ngắn.' },
+          { id: 'cl_68', q: 'The sudden rockfall in the narrow gorge ___ a serious threat to the safety of the kayakers below.', opts: ['placed', 'put', 'laid', 'posed'], ans: 3, exp: '"pose a threat to" = đặt ra mối đe dọa đối với.' },
+          { id: 'cl_69', q: 'Several high-profile athletes have recently ___ openly about their struggles with anxiety to raise public awareness.', opts: ['spoken', 'told', 'said', 'talked'], ans: 0, exp: '"speak openly about" = chia sẻ/nói cởi mở về.' },
+          { id: 'cl_70', q: 'If you fail to warm up properly before sprinting on wet grass, you run the ___ of pulling a hamstring.', opts: ['danger', 'risk', 'hazard', 'chance'], ans: 1, exp: '"run the risk of + V-ing" = có nguy cơ bị.' },
+          { id: 'cl_71', q: 'The new reality series gives audiences a fascinating ___ into the daily training routines of Olympic gymnasts.', opts: ['glance', 'stare', 'glimpse', 'gaze'], ans: 2, exp: '"a glimpse into" = cái nhìn thoáng qua / sâu sắc vào.' },
+          { id: 'cl_72', q: 'Even a single dishonest remark can ___ lasting damage to the trust built over years of friendship.', opts: ['make', 'create', 'form', 'do'], ans: 3, exp: '"do damage to" = gây thiệt hại cho.' },
+          { id: 'cl_73', q: 'Recent breakthroughs in neuroimaging have ___ new light on how the human brain regulates REM sleep.', opts: ['shed', 'cast', 'thrown', 'lit'], ans: 0, exp: '"shed new light on" = làm sáng tỏ vấn đề.' },
+          { id: 'cl_74', q: 'When the mountain storm struck unexpectedly, the hikers had no ___ but to seek shelter inside a limestone cave.', opts: ['chance', 'choice', 'way', 'means'], ans: 1, exp: '"have no choice but to V" = không còn lựa chọn nào khác ngoài.' },
+          { id: 'cl_75', q: 'Tour operators must ___ strict safety regulations when guiding tourists across frozen lakes in winter.', opts: ['watch', 'notice', 'observe', 'regard'], ans: 2, exp: '"observe regulations" = tuân thủ nghiêm ngặt quy định.' },
+          { id: 'cl_76', q: 'Her remarkable victory at the national championship ___ as an inspiration to young female athletes across the country.', opts: ['acted', 'worked', 'played', 'served'], ans: 3, exp: '"serve as" = đóng vai trò như là.' },
+          { id: 'cl_77', q: 'Doctors ___ a prescription for mild sedatives only when behavioral therapy fails to relieve chronic insomnia.', opts: ['write', 'draw', 'sign', 'draft'], ans: 0, exp: '"write a prescription" = kê đơn thuốc.' },
+          { id: 'cl_78', q: 'The expedition leader emphasized that every team member must ___ full responsibility for checking their own safety gear.', opts: ['make', 'take', 'hold', 'carry'], ans: 1, exp: '"take responsibility for" = chịu trách nhiệm về.' },
+          { id: 'cl_79', q: 'As darkness fell over the canyon, the glowing horizon ___ a dramatic backdrop for our evening photographs.', opts: ['offered', 'supplied', 'provided', 'furnished'], ans: 2, exp: '"provide a backdrop" = tạo nên phông nền.' },
+          { id: 'cl_80', q: 'Witnessing the Northern Lights dancing across the Arctic sky left the travellers completely ___ of breath.', opts: ['short', 'lack', 'free', 'out'], ans: 3, exp: '"out of breath" = hụt hơi, ngợp thở.' }
+        ]
+      },
+      wordform: {
+        title: 'Word Formation & Từ dễ nhầm (81–98)',
+        desc: '18 câu phân biệt từ loại và sắc thái nghĩa dễ sai.',
+        items: [
+          { id: 'wf_81', q: 'Unlike an ___ friend created by a child’s mind, the psychological effects of loneliness are entirely real.', opts: ['imaginary', 'imaginative', 'imaginable', 'imagination'], ans: 0, exp: '"imaginary" = tưởng tượng, không có thật.' },
+          { id: 'wf_82', q: 'The novel’s plot was so ___ that none of the critics could predict the shocking twist in the final chapter.', opts: ['imaginary', 'imaginative', 'unimaginable', 'imagination'], ans: 1, exp: '"imaginative" = giàu trí tưởng tượng, sáng tạo.' },
+          { id: 'wf_83', q: 'Chronic sleep ___ can impair memory consolidation, weaken immunity, and slow down reaction times.', opts: ['deprived', 'depriving', 'deprivation', 'deprive'], ans: 2, exp: 'Cần danh từ: "sleep deprivation" = sự thiếu ngủ.' },
+          { id: 'wf_84', q: 'Many teenagers feel deeply ___ when they have to speak in front of a large audience without preparation.', opts: ['embarrassing', 'embarrassment', 'embarrassingly', 'embarrassed'], ans: 3, exp: 'Cảm xúc của người dùng tính từ đuôi -ed: "embarrassed".' },
+          { id: 'wf_85', q: 'It was intensely ___ for the presenter to realize that his microphone had been muted throughout his speech.', opts: ['embarrassing', 'embarrassed', 'embarrassment', 'embarrass'], ans: 0, exp: 'Tính chất tình huống dùng tính từ đuôi -ing: "embarrassing".' },
+          { id: 'wf_86', q: 'Thanks to modern ___ advances, physicians can now diagnose rare genetic disorders at an early stage.', opts: ['technical', 'technological', 'technician', 'technology'], ans: 1, exp: '"technological advances" = những tiến bộ công nghệ.' },
+          { id: 'wf_87', q: 'The breathtaking mountain ___ along the Norwegian fjords attracts millions of nature lovers every year.', opts: ['scenic', 'scene', 'scenery', 'sceneries'], ans: 2, exp: '"scenery" (phong cảnh) là danh từ không đếm được.' },
+          { id: 'wf_88', q: 'Students who show ___ in completing their assignments often struggle to meet strict academic deadlines.', opts: ['impatient', 'patient', 'impatiently', 'impatience'], ans: 3, exp: 'Sau động từ "show" cần danh từ: "impatience".' },
+          { id: 'wf_89', q: 'The documentary presented a ___ argument for banning single-use plastics in coastal tourist resorts.', opts: ['convincing', 'convinced', 'conviction', 'convincingly'], ans: 0, exp: '"convincing argument" = lập luận có sức thuyết phục.' },
+          { id: 'wf_90', q: 'Prolonged exposure to ___ conditions in the abandoned warehouse posed serious respiratory hazards to workers.', opts: ['filth', 'filthy', 'filthily', 'filthiness'], ans: 1, exp: 'Cần tính từ bổ nghĩa cho "conditions": "filthy" (bẩn thỉu).' },
+          { id: 'wf_91', q: 'Regular physical exercise is widely recognized as an effective ___ measure against cardiovascular disease.', opts: ['prevention', 'preventable', 'preventive', 'prevent'], ans: 2, exp: '"preventive measure" = biện pháp phòng ngừa.' },
+          { id: 'wf_92', q: 'The mountaineers were completely ___ after trekking for fourteen hours through deep snow without a break.', opts: ['exhausting', 'exhaustion', 'exhaustive', 'exhausted'], ans: 3, exp: '"exhausted" = kiệt sức (trạng thái con người).' },
+          { id: 'wf_93', q: 'Before publishing the clinical trial results, researchers conducted an ___ analysis of all patient data.', opts: ['exhaustive', 'exhausted', 'exhausting', 'exhaustion'], ans: 0, exp: '"exhaustive" = toàn diện, kỹ lưỡng.' },
+          { id: 'wf_94', q: 'High-altitude climbers must remain ___ to subtle changes in weather conditions to avoid avalanches.', opts: ['alertness', 'alert', 'alertly', 'alerted'], ans: 1, exp: 'Sau động từ nối "remain" cần tính từ: "alert" (tỉnh táo, cảnh giác).' },
+          { id: 'wf_95', q: 'The rapid ___ of eco-tourism in fragile rainforests requires strict governmental oversight.', opts: ['expansive', 'expand', 'expansion', 'expandable'], ans: 2, exp: 'Sau tính từ "rapid" cần danh từ: "expansion" (sự mở rộng).' },
+          { id: 'wf_96', q: 'Without proper ___ from coaches and family, young athletes may lose confidence after an early defeat.', opts: ['encouraging', 'encouraged', 'encourage', 'encouragement'], ans: 3, exp: 'Sau tính từ "proper" cần danh từ: "encouragement" (sự động viên).' },
+          { id: 'wf_97', q: 'Her ___ to tell the truth during the investigation earned her the respect of the entire committee.', opts: ['honesty', 'honest', 'dishonesty', 'honestly'], ans: 0, exp: 'Sau tính từ sở hữu "Her" cần danh từ: "honesty" (tính trung thực).' },
+          { id: 'wf_98', q: 'Nocturnal animals possess ___ developed senses of hearing and smell to navigate in complete darkness.', opts: ['remarkable', 'remarkably', 'remark', 'remarked'], ans: 1, exp: 'Cần trạng từ "remarkably" bổ nghĩa cho tính từ "developed".' }
+        ]
+      },
+      error_rw: {
+        title: 'Tìm lỗi sai, Viết lại câu & Từ vựng trọng tâm',
+        desc: '15 câu chuẩn từ Mã đề 191, Mã đề 1016 và Revision D.',
+        items: [
+          { id: 'er_1', q: '[MĐ 191 – Q8] Tìm lỗi sai: Celina, <span class="err-u">a</span> (A) famous <span class="err-u">base jumper</span> (B), says that <span class="err-u">those who</span> (C) are not strong and fit <span class="err-u">needn’t try</span> (D) base jumping.', opts: ['A. a', 'B. base jumper', 'C. those who', 'D. needn’t try'], ans: 3, exp: 'Sai nghĩa: "needn’t try" (không cần thử) → phải sửa thành "shouldn’t / mustn’t try" (không nên / không được thử).' },
+          { id: 'er_2', q: '[MĐ 191 – Q9] Tìm lỗi sai: I hate <span class="err-u">it</span> (A) when Tina, my <span class="err-u">best friend</span> (B), loudly <span class="err-u">call</span> (C) my nick name in the <span class="err-u">school canteen</span> (D) yesterday.', opts: ['A. it', 'B. best friend', 'C. call', 'D. school canteen'], ans: 2, exp: 'Có trạng từ "yesterday" → "call" phải chia quá khứ đơn thành "called".' },
+          { id: 'er_3', q: '[MĐ 191 – Q10] Tìm lỗi sai: We were <span class="err-u">all confusing</span> (A) when the guide <span class="err-u">spoke French</span> (B) to us because we <span class="err-u">had thought</span> (C) he was an <span class="err-u">Englishman</span> (D).', opts: ['A. all confusing', 'B. spoke French', 'C. had thought', 'D. Englishman'], ans: 0, exp: 'Cảm xúc của con người ("we") dùng tính từ đuôi -ed: "confusing" → "confused".' },
+          { id: 'er_4', q: '[MĐ 191 – Q20] The letter ___ 5 days after Barry ___ it.', opts: ['came – posted', 'was coming – was posting', 'had come – posted', 'was coming – posted'], ans: 0, exp: '"after" đã rõ trình tự trước–sau, không dùng "had come" cho hành động xảy ra sau.' },
+          { id: 'er_5', q: '[MĐ 191 – Q22] Tourists noisily got off. They ___ and ___ pictures of everything.', opts: ['were talking – took', 'were talking – taking', 'talked – were taking', 'talk – take'], ans: 1, exp: 'Cấu trúc song hành dùng chung "were": were talking and taking.' },
+          { id: 'er_6', q: '[MĐ 191 – Q25] It is required that you use this code to enter the system, and you ___ change it. It is forbidden.', opts: ['should not', 'need not', 'must not', 'had better not'], ans: 2, exp: '"It is forbidden" (bị cấm) → chọn "must not".' },
+          { id: 'er_7', q: '[MĐ 1016 – Q9] Tìm lỗi sai: <span class="err-u">Though</span> (A) it is not against the law, you <span class="err-u">must not talk</span> (B) loudly in public places because <span class="err-u">it</span> (C) annoys <span class="err-u">others</span> (D).', opts: ['A. Though', 'B. must not talk', 'C. it', 'D. others'], ans: 1, exp: 'Không trái luật thì chỉ nên khuyên: "must not talk" → "shouldn’t talk".' },
+          { id: 'er_8', q: '[MĐ 1016 – Q10] Tìm lỗi sai: The little boy was <span class="err-u">daydreaming</span> (A) in class when the Maths teacher <span class="err-u">asks</span> (B) him to <span class="err-u">give</span> (C) the answer <span class="err-u">to</span> (D) the question.', opts: ['A. daydreaming', 'B. asks', 'C. give', 'D. to'], ans: 1, exp: 'Hòa hợp thì quá khứ (QKTD bị QKĐ cắt ngang): "asks" → "asked".' },
+          { id: 'er_9', q: '[MĐ 1016 – Q11] Tìm lỗi sai: I <span class="err-u">shouted out</span> (A) Helen’s name and waved <span class="err-u">merrily</span> (B), but soon found out <span class="err-u">the girl</span> (C) was not Helen at all. How <span class="err-u">embarrassed</span> (D)!', opts: ['A. shouted out', 'B. merrily', 'C. the girl', 'D. embarrassed'], ans: 3, exp: 'Nói về tính chất tình huống ngượng ngùng → "embarrassed" sửa thành "embarrassing".' },
+          { id: 'er_10', q: '[MĐ 1016 – Q29] Do you see the warning? It reads you ___ detach the safety valve from the device.', opts: ['don’t have to', 'mustn’t', 'can’t', 'needn’t'], ans: 1, exp: 'Có biển cảnh báo an toàn (cấm tuyệt đối) → dùng "mustn’t".' },
+          { id: 'er_11', q: '[REV D – Q41] Tìm lỗi sai: The coach <span class="err-u">asked</span> (A) us to <span class="err-u">make</span> (B) attention to <span class="err-u">the instructions</span> (C) <span class="err-u">before</span> (D) the race.', opts: ['A. asked', 'B. make', 'C. the instructions', 'D. before'], ans: 1, exp: 'Collocation đúng là "pay attention to", sửa "make" → "pay".' },
+          { id: 'er_12', q: '[REV D – Q42] Tìm lỗi sai: We <span class="err-u">decided</span> (A) to <span class="err-u">put</span> (B) <span class="err-u">off it</span> (C) until <span class="err-u">next Saturday</span> (D).', opts: ['A. decided', 'B. put', 'C. off it', 'D. next Saturday'], ans: 2, exp: 'Với cụm động từ tách được, đại từ "it" phải đặt ở giữa: "off it" → "it off".' },
+          { id: 'er_13', q: '[REV D – Q43] Tìm lỗi sai: The students <span class="err-u">did</span> (A) good progress <span class="err-u">after</span> (B) they <span class="err-u">started</span> (C) practising <span class="err-u">every day</span> (D).', opts: ['A. did', 'B. after', 'C. started', 'D. every day'], ans: 0, exp: 'Collocation đúng là "make progress", sửa "did" → "made".' },
+          { id: 'er_14', q: '[REV D – Q44] Tìm lỗi sai: Mia <span class="err-u">wants</span> (A) to <span class="err-u">take part</span> (B) <span class="err-u">with</span> (C) the school play <span class="err-u">this year</span> (D).', opts: ['A. wants', 'B. take part', 'C. with', 'D. this year'], ans: 2, exp: 'Cụm cố định: "take part in", sửa "with" → "in".' },
+          { id: 'er_15', q: '[REV D – Q45] Tìm lỗi sai: We <span class="err-u">had</span> (A) to <span class="err-u">walk</span> (B) home because the bus had <span class="err-u">broken</span> (C) <span class="err-u">up</span> (D) just outside town.', opts: ['A. had', 'B. walk', 'C. broken', 'D. up'], ans: 3, exp: 'Xe cộ bị hỏng dùng "break down", sửa "up" → "down".' }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       2. NGÂN HÀNG BÀI ĐỌC & CLOZE TEST (4 BÀI TỰ BIÊN SOẠN MỚI 100%)
+       ========================================================================= */
+    const READING_SETS = [
+      {
+        id: 'cloze1',
+        badge: 'Cloze Test 1 • 6 câu',
+        title: 'Smart Study Habits & Restful Sleep',
+        passage: [
+          'Preparing for final exams often tempts teenagers to stay up past midnight, yet neurologists warn that chronic sleep <span class="blank-pill">(1)</span> can severely impair memory consolidation. Rather than relying on strong coffee late at night, students should try to <span class="blank-pill">(2)</span> caffeine after 3 p.m.',
+          'Keeping a <span class="blank-pill">(3)</span> sleep routine—going to bed and waking up at roughly the same time—helps the brain repair itself efficiently. During the afternoon, if you feel drowsy, <span class="blank-pill">(4)</span> a short 20-minute nap is far more effective than drinking another energy drink.',
+          'In addition, excessive smartphone use in bed can <span class="blank-pill">(5)</span> a negative effect on both sleep quality and morning alertness. By putting screens away an hour before sleep, students are much more likely to wake up refreshed and avoid the <span class="blank-pill">(6)</span> of making careless mistakes during exams.'
+        ],
+        questions: [
+          { id: 'c1_1', q: 'Chọn từ phù hợp cho chỗ trống (1):', opts: ['deprived', 'deprivation', 'deprive', 'depriving'], ans: 1, exp: 'Cần danh từ sau tính từ "chronic" → "sleep deprivation" (sự thiếu ngủ).' },
+          { id: 'c1_2', q: 'Chọn cụm động từ phù hợp cho chỗ trống (2):', opts: ['cut down on', 'look forward to', 'put up with', 'come up with'], ans: 0, exp: '"cut down on" = cắt giảm (caffeine).' },
+          { id: 'c1_3', q: 'Chọn tính từ phù hợp cho chỗ trống (3):', opts: ['insistent', 'resistant', 'consistent', 'persistent'], ans: 2, exp: 'Collocation: "consistent sleep routine" = thói quen ngủ đều đặn.' },
+          { id: 'c1_4', q: 'Chọn động từ phù hợp cho chỗ trống (4):', opts: ['making', 'doing', 'getting', 'taking'], ans: 3, exp: 'Collocation: "take a nap" = chợp mắt/ngủ ngắn.' },
+          { id: 'c1_5', q: 'Chọn động từ phù hợp cho chỗ trống (5):', opts: ['do', 'have', 'make', 'take'], ans: 1, exp: 'Collocation: "have a negative effect on" = có tác động tiêu cực lên.' },
+          { id: 'c1_6', q: 'Chọn danh từ phù hợp cho chỗ trống (6):', opts: ['risk', 'hazard', 'danger', 'chance'], ans: 0, exp: 'Cụm cố định: "the risk of + V-ing" = nguy cơ mắc phải lỗi.' }
+        ]
+      },
+      {
+        id: 'cloze2',
+        badge: 'Cloze Test 2 • 5 câu',
+        title: 'Planning an Eco-Friendly Adventure Trip',
+        passage: [
+          'Eco-tourism is rapidly growing among young travellers <span class="blank-pill">(1)</span> want to explore nature responsibly. Before booking a guided trek, visitors should always check the <span class="blank-pill">(2)</span> carefully so they know exact departure times and daily walking distances.',
+          'Many national parks now offer <span class="blank-pill">(3)</span> opportunities to observe wildlife without disturbing habitats. However, hikers must follow marked trails strictly, <span class="blank-pill">(4)</span> fragile plants from being trampled.',
+          'Travelling off-season is another smart choice because it helps <span class="blank-pill">(5)</span> the pressure of crowds on popular destinations while keeping accommodation costs lower.'
+        ],
+        questions: [
+          { id: 'c2_1', q: 'Chọn đại từ quan hệ cho chỗ trống (1):', opts: ['which', 'who', 'whose', 'whom'], ans: 1, exp: 'Thay thế cho danh từ chỉ người "young travellers" làm chủ ngữ → dùng "who".' },
+          { id: 'c2_2', q: 'Chọn danh từ phù hợp cho chỗ trống (2):', opts: ['itinerary', 'vacancy', 'receipt', 'cancellation'], ans: 0, exp: '"itinerary" = lịch trình chi tiết của chuyến đi.' },
+          { id: 'c2_3', q: 'Chọn từ phù hợp cho chỗ trống (3):', opts: ['scenery', 'exhausting', 'unique', 'filthy'], ans: 2, exp: '"unique opportunities" = những cơ hội độc đáo.' },
+          { id: 'c2_4', q: 'Chọn dạng phân từ phù hợp cho chỗ trống (4):', opts: ['protected', 'protect', 'protecting', 'to protecting'], ans: 2, exp: 'Rút gọn mệnh đề quan hệ/kết quả mang nghĩa chủ động → V-ing ("protecting").' },
+          { id: 'c2_5', q: 'Chọn động từ phù hợp cho chỗ trống (5):', opts: ['ease', 'raise', 'pose', 'break'], ans: 0, exp: 'Collocation: "ease the pressure" = giảm bớt áp lực.' }
+        ]
+      },
+      {
+        id: 'read1',
+        badge: 'Reading 1 • 5 câu',
+        title: 'Understanding Circadian Rhythm & Daytime Fatigue',
+        passage: [
+          'Every human body follows an internal 24-hour clock known as the circadian rhythm. It regulates when we feel alert and when our brain releases melatonin, a hormone that signals bedtime. When students frequently change their sleep schedule on weekends, <b>this rhythm</b> falls out of sync.',
+          'A disrupted body clock often leads to daytime fatigue, even when people think they have slept enough hours. Research indicates that exposure to bright morning sunlight helps reset the clock quickly, while dim lighting in the evening encourages natural drowsiness.',
+          'Although occasional late nights cannot always be avoided, experts emphasize that consistent habits—rather than sleeping in until noon on Sundays—are the key to maintaining steady energy throughout the school week.'
+        ],
+        questions: [
+          { id: 'r1_1', q: 'What is the main idea of the passage?', opts: ['How to avoid sunlight in the morning', 'Why weekends are bad for studying', 'The role of the body clock and how to keep it steady', 'The medical side effects of melatonin pills'], ans: 2, exp: 'Cả bài nói về đồng hồ sinh học (circadian rhythm), nguyên nhân gây mệt mỏi ban ngày và cách giữ lịch ngủ ổn định.' },
+          { id: 'r1_2', q: 'The phrase “this rhythm” in paragraph 1 refers to:', opts: ['bedtime melatonin', 'the circadian rhythm', 'a weekend schedule', 'daytime fatigue'], ans: 1, exp: 'Câu trước định nghĩa "circadian rhythm", câu sau nhắc lại bằng "this rhythm".' },
+          { id: 'r1_3', q: 'Which word is CLOSEST in meaning to “regulates” in paragraph 1?', opts: ['controls', 'ignores', 'delays', 'destroys'], ans: 0, exp: '"regulate" = điều tiết, kiểm soát (đồng nghĩa với "control").' },
+          { id: 'r1_4', q: 'Which of the following is NOT TRUE according to the passage?', opts: ['Morning sunlight helps reset the body clock.', 'A disrupted clock can cause daytime tiredness.', 'Sleeping in until noon on Sundays is the best fix.', 'Dim evening light supports natural drowsiness.'], ans: 2, exp: 'Đoạn 3 nêu rõ: thói quen đều đặn chứ KHÔNG phải ngủ nướng đến trưa Chủ nhật mới là chìa khóa.' },
+          { id: 'r1_5', q: 'What can be inferred from the passage?', opts: ['Teenagers do not need melatonin at night.', 'Small daily habits matter more than catching up on sleep once a week.', 'Students should study in bright rooms right before bed.', 'Weekend sleep schedules never affect Monday classes.'], ans: 1, exp: 'Suy luận từ đoạn cuối: duy trì thói quen đều đặn hằng ngày quan trọng hơn ngủ bù vào cuối tuần.' }
+        ]
+      },
+      {
+        id: 'read2',
+        badge: 'Reading 2 • 5 câu',
+        title: 'After-Dark Travel & Urban Stargazing',
+        passage: [
+          'As daytime crowds grow at famous landmarks, a new travel trend called “noctourism” is reshaping how people explore cities and nature. A recent survey revealed that 58% of travellers express interest in nighttime experiences, while bookings for guided night-sky tours saw a 30% increase over the past year.',
+          'Rather than focusing on noisy nightlife, modern after-dark tours highlight stargazing parks, nocturnal wildlife walks, and cooler evening sightseeing. These experiences also help ease overtourism during busy daytime hours.',
+          'However, city light pollution remains a major challenge. Many destinations are now installing shielded streetlamps so visitors can enjoy clear views of constellations without leaving the region.'
+        ],
+        questions: [
+          { id: 'r2_1', q: 'What is the passage mainly about?', opts: ['Why streetlamps are dangerous', 'The rise of after-dark travel experiences', 'How to avoid wild animals at night', 'A decline in daytime museum tickets'], ans: 1, exp: 'Bài đọc giới thiệu xu hướng du lịch ban đêm (noctourism) đang phát triển mạnh.' },
+          { id: 'r2_2', q: 'Which statistic best illustrates the GROWTH in nighttime travel?', opts: ['A 58% interest level among travellers', 'A 30% increase in guided night-sky tour bookings', 'The size of modern stargazing parks', 'The number of shielded streetlamps'], ans: 1, exp: 'Cẩn thận bẫy giống MĐ 1016 Q33: 58% là mức quan tâm tĩnh, còn "30% increase" mới thể hiện MỨC TĂNG.' },
+          { id: 'r2_3', q: 'The word “ease” in paragraph 2 is CLOSEST in meaning to:', opts: ['worsen', 'reduce', 'increase', 'cancel'], ans: 1, exp: '"ease overtourism" = giảm bớt tình trạng quá tải du lịch (đồng nghĩa với "reduce").' },
+          { id: 'r2_4', q: 'Which of the following is NOT TRUE according to the passage?', opts: ['Noctourism only focuses on noisy nightclubs.', 'Guided wildlife walks are part of after-dark tours.', 'Light pollution makes stargazing harder.', 'Shielded streetlamps help improve night-sky visibility.'], ans: 0, exp: 'Đoạn 2 khẳng định rõ: "Rather than focusing on noisy nightlife...".' },
+          { id: 'r2_5', q: 'Why are some destinations changing their streetlamps?', opts: ['To attract more daytime crowds', 'To make streets noisier at night', 'To reduce light pollution for stargazing', 'To close down national parks'], ans: 2, exp: 'Đoạn 3: lắp đèn có chao che để giảm ô nhiễm ánh sáng, giúp du khách ngắm sao rõ hơn.' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. DỮ LIỆU TRA CỨU ĐÁP ÁN ĐỀ GỐC (ĐÃ DOUBLE-CHECK)
+       ========================================================================= */
+    const KEY_DATA = [
+      {
+        id: 'm191', shortLabel: 'MĐ 191', label: 'MĐ 191 (40 câu)', title: 'Mã đề 191 — Kiểm tra Cuối HKI 2024–2025 (40 câu)',
+        items: [
+          ['1','C','Reading 1','Ý chính bài đọc'], ['2','C','Reading 1','Thông tin không đúng'], ['3','D','Reading 1','Chi tiết'], ['4','A','Reading 1','Từ trái nghĩa'], ['5','D','Reading 1','Ngoại trừ'],
+          ['6','B','Reading 1','6.000 là con cháu công nhân đến năm 1993, không phải chỉ trẻ em cứu trong chiến tranh', true],
+          ['7','A','Reading 1','Đồng nghĩa'],
+          ['8','D','needn’t try → shouldn’t/mustn’t','Sai nghĩa cần thiết/nên cấm', true],
+          ['9','C','call → called','Có trạng từ yesterday (QKĐ)', true],
+          ['10','A','confusing → confused','Cảm xúc người dùng đuôi -ed', true],
+          ['11','A','perhaps','Trạng từ có lẽ'], ['12','B','splashes','Vệt nước bắn'], ['13','C','make sure','Đảm bảo'], ['14','D','safe enough','adj + enough'],
+          ['15','A','Applicants','Ứng viên (KHÔNG phải Appliances = thiết bị)', true],
+          ['16','A','gripping','Tương phản với "not really convincing"', true],
+          ['17','D','period drama','Phim lịch sử / cổ trang'], ['18','C','unrealistic','Phi thực tế'], ['19','D','bulletin','Bản tin'],
+          ['20','A','came – posted','Sau "after" đã rõ trình tự, không dùng had come cho hành động sau', true],
+          ['21','B','was going – struck','QKTD bị QKĐ cắt ngang'],
+          ['22','B','were talking – taking','Cấu trúc song song were [talking and taking]', true],
+          ['23','D','spectacular','Ngoạn mục'], ['24','A','gigantic','Vụ nổ khổng lồ'],
+          ['25','C','must not','Bị cấm (KHÔNG phải need not)', true],
+          ['26','C','irresponsible','Vô trách nhiệm'], ['27','A','illegible','Chữ viết khó đọc'], ['28','C','forgot to turn','Quên phải làm gì'], ['29','B','was sent','Bị động QKĐ'], ['30','A','creativity','Sáng tạo'],
+          ['31','B','Reading 2','Ý chính đoạn 1'], ['32','B','north and south','Không phải east and west'], ['33','C','Reading 2','Yếu tố quan trọng nhất'], ['34','A','Reading 2','Từ tham chiếu'], ['35','B','Reading 2','Suy luận'], ['36','D','Reading 2','Đồng nghĩa'], ['37','C','Reading 2','Thời gian'],
+          ['38','C','As + QKTD, QKĐ','Kết hợp câu'], ['39','A','must not use laptops','Thay cho not allowed'], ['40','D','so scary that','Nguyên nhân – kết quả']
+        ]
+      },
+      {
+        id: 'm1016', shortLabel: 'MĐ 1016', label: 'MĐ 1016 (40 câu)', title: 'Đề thi Cuối HKI 2025–2026 — Mã đề 1016 (40 câu)',
+        items: [
+          ['1','C','Reading 1','Ý chính'], ['2','A','Reading 1','Đồng nghĩa'], ['3','B','Reading 1','Từ tham chiếu'],
+          ['4','B','strong emotions','Gây cataplexy, KHÔNG phải nguyên nhân gây bệnh narcolepsy', true],
+          ['5','C','Reading 1','Tóm tắt đoạn'], ['6','B','Reading 1','Thông tin đúng'], ['7','A','Reading 1','Diễn đạt lại'], ['8','A','Reading 1','Suy luận'],
+          ['9','B','must not talk → shouldn’t','Không trái luật → nên khuyên', true],
+          ['10','B','asks → asked','Hòa hợp thì quá khứ', true],
+          ['11','D','embarrassed → embarrassing','Tính chất tình huống', true],
+          ['12','B','allowing','Rút gọn V-ing'], ['13','A','icy','Bề mặt băng giá'], ['14','C','that','Đại từ quan hệ'], ['15','D','scenery','Phong cảnh'], ['16','C','steep','Dốc đứng'],
+          ['17','A','confused','Cảm xúc bối rối (dễ nhầm bored)', true],
+          ['18','B','disappointing','Tính chất kết quả'], ['19','B','noticed','QKĐ cắt ngang QKTD'], ['20','C','conditions','Tình trạng y tế'], ['21','B','sprained','Bong gân'],
+          ['22','A','motivation','Động lực', true],
+          ['23','A','disgusting','Mùi khó chịu'], ['24','C','Reality shows','Chương trình thực tế'], ['25','D','scary','Đáng sợ'], ['26','B','imaginative','Giàu trí tưởng tượng'], ['27','C','dishonesty','Thiếu trung thực'], ['28','A','don’t have to','Không cần thiết'],
+          ['29','B','mustn’t','Có cảnh báo an toàn trên thiết bị', true],
+          ['30','C','concern','Sự lo ngại'], ['31','B','effects','Tác động'],
+          ['32','C','Reading 2','Ý chính'],
+          ['33','C','25% increase','Thể hiện MỨC TĂNG (phân biệt A = 62% tĩnh)', true],
+          ['34','C','Reading 2','Nguyên nhân'], ['35','A','declining','Trái nghĩa surging'], ['36','A','reduce','Đồng nghĩa ease'], ['37','D','Reading 2','Thông tin sai'],
+          ['38','C','when','Nối QKTD / QKĐ'], ['39','C','were excited and thrilled','Tính từ -ed'], ['40','A','Viết lại câu','Bệnh di truyền chảy máu quá mức']
+        ]
+      },
+      {
+        id: 'rev68', shortLabel: 'REV 6–8', label: 'REV Trang 6–8', title: 'Revision Phrasal Verbs & Collocations (Trang 6–8)',
+        items: [
+          ['1','B','call off','Hủy bỏ'], ['2','D','look up','Tra từ điển'], ['3','A','put off','Hoãn'], ['4','C','came across','Tình cờ thấy'], ['5','B','set off','Khởi hành'],
+          ['6','B','broke down','Xe hỏng'], ['7','C','run out of','Cạn kiệt'],
+          ['8','D','turned down','Từ chối (dễ nhầm take over / hand out)', true],
+          ['9','D','look after','Chăm sóc'], ['10','B','carry on','Tiếp tục'], ['11','D','set up','Thành lập'], ['12','C','look into','Xem xét/điều tra'], ['13','D','hand in','Nộp'], ['14','D','take up','Bắt đầu sở thích'], ['15','D','turn up','Xuất hiện'],
+          ['31','D','come up with','Nghĩ ra ý tưởng'], ['32','B','sent out','Gửi đi'], ['33','A','carried out','Tiến hành'], ['34','C','offer','Đưa ra ưu đãi'], ['35','C','took','take place'],
+          ['36','C','look out','look out for'], ['37','D','take','take a break'], ['38','D','turn back','Quay lại'], ['39','B','expressed','Bày tỏ'],
+          ['40','A','pay','pay a visit (KHÔNG phải owe)', true],
+          ['41','B','make → pay','pay attention'], ['42','C','off it → it off','Đại từ đặt giữa phrasal verb'], ['43','A','did → made','make progress'], ['44','C','with → in','take part in'], ['45','D','up → down','break down'],
+          ['46','D','turned down','Từ chối'], ['47','B','run out of','Hết sạch'], ['48','C','raised money','Gây quỹ'], ['49','C','put off','Hoãn'], ['50','B','made a positive difference','Thay đổi tích cực']
+        ]
+      },
+      {
+        id: 'extra_rd', shortLabel: 'Bổ sung', label: 'Santa/Dust/Holidays/Sleep', title: 'Đọc hiểu bổ sung & Cloze Test Holidays / Healthier Life',
+        items: [
+          ['Santa 1–5','D-C-B-A-B','Santa Claus','Đáp án lần lượt 1→5'],
+          ['Santa 6–10','B-D-D-B-A','Santa Claus','Đáp án lần lượt 6→10'],
+          ['Dust 1–5','A-D-C-B-C','Dust Bowl','Đáp án lần lượt 1→5'],
+          ['Hol 1–5','B-A-C-B-D','Holidays','tour, on, tourist, agent, itinerary'],
+          ['Hol 6–10','A-D-D-B-A','Holidays','departure, destinations, accommodation, booked, stay'],
+          ['Hol 11–15','C-A-C-B-D','Holidays','vacancy, fortnight, trip, hitch-hike, spend'],
+          ['Sleep 1–5','A-D-C-D-B','Sleep Reading','2: brain, 4: have'],
+          ['Health 1–6','C-D-D-A-C-A','Healthier life','means, low, reducing, form, with, routine'],
+          ['Health 7–12','A-B-D-D-B-C','Healthier life','possible, maintain, making, lead, Whenever, question']
+        ]
+      },
+      {
+        id: 'rev_pdf', shortLabel: 'REV PDF', label: 'REV PDF (P1,P2,PV,CL,WF)', title: 'Revision PDF — Part 1, Part 2, Phrasal 41–60, Colloc 61–80, WF 81–98',
+        items: [
+          ['P1 1–8','b-a-d-b-d-a-b-d','Part 1 (1–8)','were able to, didn’t, ask, leave, he’ll have, belonged, will you, had to'],
+          ['P1 9–16','c-a-a-b-d-a-b-c','Part 1 (9–16)','he’ll be, should, should get, most, the Southern, needn’t, arrives, take'],
+          ['P1 17–23','d-b-a-c-d-b-c','Part 1 (17–23)','has, didn’t need, a little, should, sticks, will have saved, Should'],
+          ['P2 1–8','a-c-b-c-d-b-c-a','Part 2 (1–8)','to inform, turning, was, people to smoke, ever having been, making, aren’t allowed, weighing'],
+          ['P2 9–16','c-b-d-c-b-d-a-c','Part 2 (9–16)','in order to, to blame, might, being, got rid of, provided, had been, had betrayed'],
+          ['P2 17–22','b-c-b-a-d-c','Part 2 (17–22)','knew, Making, got, claimed, going, gambling'],
+          ['PV 41–50','B-A-C-D-A-B-C-D-A-B','Phrasal 41–50','bring about, came round, cut down on, call off, run out, give in, turned up, mixed/up, get over, carrying out'],
+          ['PV 51–60','C-D-A-B-C-D-A-B-C-D','Phrasal 51–60','results in, went off, carry off, turning away from, fill in, brought on, got over, work out, putting off, stray from'],
+          ['CL 61–70','A-B-C-D-A-B-C-D-A-B','Colloc 61–70','consistent, cure, expressed, have, offer, ease, taking, posed, spoken, risk'],
+          ['CL 71–80','C-D-A-B-C-D-A-B-C-D','Colloc 71–80','glimpse, do, shed, choice, observe, served, write, take, provided, out'],
+          ['WF 81–90','A-B-C-D-A-B-C-D-A-B','Word Form 81–90','imaginary, imaginative, deprivation, embarrassed, embarrassing, technological, scenery, impatience, convincing, filthy'],
+          ['WF 91–98','C-D-A-B-C-D-A-B','Word Form 91–98','preventive, exhausted, exhaustive, alert, expansion, encouragement, honesty, remarkably']
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. SỔ TAY BẪY & FLASHCARDS
+       ========================================================================= */
+    const PITFALLS = [
+      { t: 'mustn’t vs needn’t / don’t have to', d: '<b>mustn’t</b> = bị cấm tuyệt đối. <b>needn’t / don’t have to</b> = không cần thiết. Không trái luật thì dùng <b>shouldn’t</b>.' },
+      { t: 'put off vs call off', d: '<b>put off</b> = hoãn sang lúc khác. <b>call off</b> = hủy bỏ hoàn toàn không dời lịch (riêng câu PV 44 do không có <i>put off</i> nên chọn <i>call off</i>).' },
+      { t: 'regret to V vs regret V-ing', d: '<b>regret to V</b> = lấy làm tiếc khi phải báo tin xấu. <b>regret V-ing</b> = hối hận việc đã làm.' },
+      { t: 'try to V vs try V-ing', d: '<b>try to V</b> = cố gắng làm. <b>try V-ing</b> = thử nghiệm cách làm xem có hiệu quả không.' },
+      { t: 'allow + V-ing vs allow sb to V', d: 'Không có tân ngữ dùng <b>allow V-ing</b>. Có tân ngữ dùng <b>allow sb to V</b>. Bị động: <b>be allowed to V</b> (không dùng <i>be let to</i>).' },
+      { t: 'imaginary / imaginative / imaginable', d: '<b>imaginary</b> = không có thật. <b>imaginative</b> = giàu trí tưởng tượng. <b>imaginable</b> = có thể tưởng tượng nổi.' },
+      { t: 'exhausted / exhausting / exhaustive', d: '<b>exhausted</b> = kiệt sức. <b>exhausting</b> = gây kiệt sức. <b>exhaustive</b> = toàn diện, kỹ lưỡng.' },
+      { t: 'embarrassed vs embarrassing', d: '<b>-ed</b> = cảm xúc của con người. <b>-ing</b> = tính chất tình huống/sự việc.' },
+      { t: 'By the time (tương lai vs quá khứ)', d: '<b>+ HTĐ</b> → Tương lai hoàn thành (<i>will have V3</i>). <b>+ QKĐ</b> → Quá khứ hoàn thành (<i>had V3</i>).' },
+      { t: 'It’s time + S + V2/ed', d: 'Diễn tả đã đến lúc ai đó nên làm gì ở hiện tại nhưng luôn chia lùi về quá khứ đơn.' },
+      { t: 'should have V3 vs might have V3', d: '<b>should have V3</b> = suy đoán khả năng cao / lẽ ra nên làm. <b>might have V3</b> = suýt nữa đã xảy ra.' },
+      { t: 'Collocations vàng hay ra thi', d: '<b>pay attention</b> • <b>make progress</b> • <b>do damage</b> • <b>pose a threat</b> • <b>shed light on</b> • <b>run the risk of</b>.' }
+    ];
+
+    const FLASHCARDS = [
+      { id: 'fc1', f: 'bring about / bring on', b: 'gây ra, dẫn đến (thay đổi, triệu chứng)' },
+      { id: 'fc2', f: 'call off vs put off', b: 'call off = hủy bỏ hoàn toàn • put off = hoãn lại' },
+      { id: 'fc3', f: 'cut down on', b: 'cắt giảm (caffeine, đường, chi tiêu...)' },
+      { id: 'fc4', f: 'carry out', b: 'tiến hành (nghiên cứu, khảo sát)' },
+      { id: 'fc5', f: 'carry off', b: 'thực hiện trót lọt việc khó' },
+      { id: 'fc6', f: 'come across', b: 'tình cờ tìm thấy / bắt gặp' },
+      { id: 'fc7', f: 'come round', b: 'tỉnh lại sau khi ngất' },
+      { id: 'fc8', f: 'get over', b: 'hồi phục (bệnh/chấn thương), vượt qua lo lắng' },
+      { id: 'fc9', f: 'turn down', b: 'từ chối (lời mời, đề xuất)' },
+      { id: 'fc10', f: 'turn up', b: 'xuất hiện, đến nơi' },
+      { id: 'fc11', f: 'stray from', b: 'đi chệch khỏi lối mòn / đường đi' },
+      { id: 'fc12', f: 'ease the pressure', b: 'giảm bớt áp lực' },
+      { id: 'fc13', f: 'pose a threat to', b: 'đặt ra mối đe dọa đối với' },
+      { id: 'fc14', f: 'run the risk of + V-ing', b: 'có nguy cơ gặp phải điều xấu' },
+      { id: 'fc15', f: 'shed (new) light on', b: 'làm sáng tỏ vấn đề' },
+      { id: 'fc16', f: 'have no choice but to V', b: 'không còn lựa chọn nào khác ngoài...' }
+    ];
+
+    /* =========================================================================
+       5. STATE, HELPERS & LOCALSTORAGE
+       ========================================================================= */
+    const STORE_KEY = 'eng10_smart_quiz_v2';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let store = {
+      starred: [],
+      learnedFc: [],
+      single: {},
+      reading: {}
+    };
+
+    let curBank = null;
+    let curList = [];
+    let curIdx = 0;
+    let pendingChoice = null;
+    let filterStar = false;
+    let filterWrong = false;
+    let curRdId = null;
+    let curKeySec = 'm191';
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          store.starred = Array.isArray(d.starred) ? d.starred : [];
+          store.learnedFc = Array.isArray(d.learnedFc) ? d.learnedFc : [];
+          store.single = d.single && typeof d.single === 'object' ? d.single : {};
+          store.reading = d.reading && typeof d.reading === 'object' ? d.reading : {};
+        }
+      } catch (e) {}
+    }
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+    function getBankState(id) {
+      if (!store.single[id] || typeof store.single[id] !== 'object') {
+        store.single[id] = { graded: {}, skipped: [] };
+      }
+      if (!store.single[id].graded) store.single[id].graded = {};
+      if (!Array.isArray(store.single[id].skipped)) store.single[id].skipped = [];
+      return store.single[id];
+    }
+    function getRdState(id) {
+      if (!store.reading[id] || typeof store.reading[id] !== 'object') {
+        store.reading[id] = { picks: {}, submitted: false };
+      }
+      if (!store.reading[id].picks) store.reading[id].picks = {};
+      return store.reading[id];
+    }
+    function getAllSingleItems() {
+      return Object.values(SINGLE_BANKS).flatMap(b => b.items);
+    }
+
+    // Single source of truth for statistics (works on BOTH filtered & full lists)
+    function computeStats(list, st) {
+      let correct = 0;
+      let skipped = 0;
+      const wrongItems = [];
+      for (const q of list) {
+        const g = st.graded[q.id];
+        if (g) {
+          if (g.correct) correct++;
+          else wrongItems.push(q);
+        } else if (st.skipped.includes(q.id)) {
+          skipped++;
+        }
+      }
+      const wrong = wrongItems.length;
+      const done = correct + wrong;
+      const total = list.length;
+      const unanswered = Math.max(0, total - done - skipped);
+      return { total, correct, wrong, wrongItems, done, skipped, unanswered };
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    let modalCleanup = null;
+    function askConfirm(title, msg, onOk) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMsg').textContent = msg;
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      const close = () => { m.classList.add('hidden'); modalCleanup = null; };
+      modalCleanup = close;
+      document.getElementById('modalCancel').onclick = close;
+      document.getElementById('modalOk').onclick = () => { close(); onOk(); };
+    }
+
+    function hideSummary() {
+      document.getElementById('singleSummary').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       6. MENU RENDERING
+       ========================================================================= */
+    function renderQuizMenu() {
+      const gA = document.getElementById('groupAGrid');
+      const bankKeys = ['part1', 'part2', 'phrasal', 'colloc', 'wordform', 'error_rw'];
+      gA.innerHTML = bankKeys.map(k => {
+        const b = SINGLE_BANKS[k];
+        const s = computeStats(b.items, getBankState(k));
+        const pct = Math.round((s.done / Math.max(s.total, 1)) * 100);
+        return `
+          <button type="button" class="menu-card" data-open-bank="${k}">
+            <div>
+              <div class="menu-card-top">
+                <span class="badge badge-primary">${s.total} câu</span>
+                <span class="menu-stat ${s.done ? '' : 'muted'}">${s.done ? `Đúng ${s.correct}/${s.done}` : 'Chưa làm'}</span>
+              </div>
+              <h3>${b.title}</h3>
+              <p>${b.desc}</p>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </button>`;
+      }).join('') + (() => {
+        const allMix = getAllSingleItems();
+        const sm = computeStats(allMix, getBankState('mix_single'));
+        const pctMix = Math.round((sm.done / Math.max(sm.total, 1)) * 100);
+        return `
+          <button type="button" class="menu-card menu-card-mix" data-open-bank="mix_single">
+            <div>
+              <div class="menu-card-top">
+                <span class="badge">Trộn ${sm.total} câu</span>
+                <span style="font-size:11.5px;font-weight:700">${sm.done ? `Đúng ${sm.correct}/${sm.done}` : 'Bắt đầu ngay →'}</span>
+              </div>
+              <h3>🔀 Ôn nhanh câu lẻ tổng hợp</h3>
+              <p>Trộn ngẫu nhiên toàn bộ câu hỏi lẻ — giữ nguyên luồng Chọn → Trả lời → Hiện đáp án ngay → Tiếp theo.</p>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pctMix}%"></div></div>
+          </button>`;
+      })();
+
+      gA.querySelectorAll('[data-open-bank]').forEach(btn => {
+        btn.onclick = () => openSingleBank(btn.dataset.openBank);
+      });
+
+      const gB = document.getElementById('groupBGrid');
+      gB.innerHTML = READING_SETS.map(r => {
+        const st = getRdState(r.id);
+        const pickedCount = r.questions.filter(q => st.picks[q.id] !== undefined).length;
+        let right = `<span class="menu-stat muted">${pickedCount}/${r.questions.length} đã chọn</span>`;
+        if (st.submitted) {
+          const ok = r.questions.filter(q => st.picks[q.id] === q.ans).length;
+          right = `<span class="menu-stat">Đã nộp: ${ok}/${r.questions.length}</span>`;
+        }
+        return `
+          <button type="button" class="menu-card reading" data-open-rd="${r.id}">
+            <div>
+              <div class="menu-card-top">
+                <span class="badge badge-warn">${r.badge}</span>
+                ${right}
+              </div>
+              <h3>${r.title}</h3>
+              <p>Nộp cả bài đọc mới hiện toàn bộ đáp án &amp; giải thích.</p>
+            </div>
+          </button>`;
+      }).join('');
+
+      gB.querySelectorAll('[data-open-rd]').forEach(btn => {
+        btn.onclick = () => openReading(btn.dataset.openRd);
+      });
+    }
+
+    function backToMenu() {
+      document.getElementById('quizMenu').classList.remove('hidden');
+      document.getElementById('singleRunner').classList.add('hidden');
+      document.getElementById('readingRunner').classList.add('hidden');
+      renderQuizMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       7. SINGLE QUESTION RUNNER (THỐNG KÊ & TÓM TẮT ĐỒNG BỘ 100% BỘ LỌC)
+       ========================================================================= */
+    function openSingleBank(bankId) {
+      curBank = bankId;
+      filterStar = false;
+      filterWrong = false;
+      pendingChoice = null;
+      curIdx = 0;
+      if (bankId === 'mix_single') {
+        curList = shuffleArr(getAllSingleItems());
+        document.getElementById('singleTitle').textContent = 'Ôn nhanh câu lẻ tổng hợp (Đã trộn)';
+      } else {
+        curList = [...SINGLE_BANKS[bankId].items];
+        document.getElementById('singleTitle').textContent = SINGLE_BANKS[bankId].title;
+      }
+      document.getElementById('quizMenu').classList.add('hidden');
+      document.getElementById('readingRunner').classList.add('hidden');
+      document.getElementById('singleRunner').classList.remove('hidden');
+      hideSummary();
+      renderSingleQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getActiveSingleList() {
+      const st = getBankState(curBank);
+      let list = curList;
+      if (filterStar) list = list.filter(q => store.starred.includes(q.id));
+      if (filterWrong) list = list.filter(q => st.graded[q.id] && !st.graded[q.id].correct);
+      return list;
+    }
+
+    function clearFilters() {
+      filterStar = false;
+      filterWrong = false;
+      curIdx = 0;
+      pendingChoice = null;
+      hideSummary();
+      renderSingleQuestion();
+    }
+
+    function retryWrongItems(items) {
+      const st = getBankState(curBank);
+      if (!items.length) return toast('Không có câu sai nào để làm lại!');
+      for (const q of items) {
+        delete st.graded[q.id];
+        st.skipped = st.skipped.filter(id => id !== q.id);
+      }
+      // Keep only those items in curList or clear filter to show them at the front
+      const wrongIds = new Set(items.map(q => q.id));
+      curList = [...items, ...curList.filter(q => !wrongIds.has(q.id))];
+      filterStar = false;
+      filterWrong = false;
+      curIdx = 0;
+      pendingChoice = null;
+      hideSummary();
+      saveStore();
+      toast(`Đã mở lại ${items.length} câu sai lên đầu danh sách!`);
+      renderSingleQuestion();
+    }
+
+    function renderSingleQuestion() {
+      const st = getBankState(curBank);
+      const isFiltered = filterStar || filterWrong;
+      const list = getActiveSingleList();
+
+      // Stats strictly for the ACTIVE (filtered or full) list
+      const activeStats = computeStats(list, st);
+      const fullStats = computeStats(curList, st);
+      const starTotal = curList.filter(q => store.starred.includes(q.id)).length;
+
+      document.getElementById('stCorrect').textContent = activeStats.correct;
+      document.getElementById('stWrong').textContent = activeStats.wrong;
+      document.getElementById('stSkip').textContent = activeStats.skipped;
+      document.getElementById('stStarCount').textContent = starTotal;
+      document.getElementById('stWrongTotal').textContent = fullStats.wrong;
+
+      const overallBadge = document.getElementById('stOverallBadge');
+      const filterBanner = document.getElementById('filterBanner');
+      if (isFiltered) {
+        overallBadge.classList.remove('hidden');
+        overallBadge.textContent = `Toàn bộ phần: ${fullStats.done}/${fullStats.total}`;
+        filterBanner.classList.remove('hidden');
+        document.getElementById('filterBannerText').textContent = filterStar
+          ? `Đang lọc: ⭐ Đã đánh dấu (${list.length} câu) — thống kê & tổng kết chỉ tính nhóm này.`
+          : `Đang lọc: ✗ Câu sai (${list.length} câu) — thống kê & tổng kết chỉ tính nhóm này.`;
+      } else {
+        overallBadge.classList.add('hidden');
+        filterBanner.classList.add('hidden');
+      }
+
+      document.getElementById('singleProgressBar').style.width = `${activeStats.total ? Math.round((activeStats.done / activeStats.total) * 100) : 0}%`;
+
+      document.getElementById('btnOnlyStar').className = `btn btn-sm ${filterStar ? 'btn-warn-active' : 'btn-neutral'}`;
+      document.getElementById('btnOnlyWrong').className = `btn btn-sm ${filterWrong ? 'btn-bad' : 'btn-bad-soft'}`;
+      document.getElementById('btnRetryWrongNow').classList.toggle('hidden', fullStats.wrong === 0);
+
+      document.getElementById('sqMapTitle').textContent = isFiltered ? 'Bảng câu đang lọc' : 'Bảng câu hỏi';
+      document.getElementById('sqMapCount').textContent = `${activeStats.done}/${activeStats.total}`;
+
+      const sqBody = document.getElementById('sqBody');
+      const sqEmpty = document.getElementById('sqEmpty');
+      const statusEl = document.getElementById('sqStatus');
+      const starBtn = document.getElementById('btnStarQ');
+      const skipBtn = document.getElementById('btnSkipQ');
+      const prevBtn = document.getElementById('btnPrevQ');
+      const mainBtn = document.getElementById('btnMainAction');
+      const mapEl = document.getElementById('sqMap');
+
+      if (!list.length) {
+        document.getElementById('sqIndex').textContent = '0 / 0';
+        statusEl.classList.add('hidden');
+        starBtn.classList.add('hidden');
+        sqBody.classList.add('hidden');
+        sqEmpty.classList.remove('hidden');
+        document.getElementById('sqEmptyMsg').textContent = filterStar
+          ? 'Chưa có câu nào được đánh dấu ⭐ trong phần này.'
+          : 'Không còn câu sai nào trong phần này! 🎉';
+        skipBtn.classList.add('hidden');
+        prevBtn.disabled = true;
+        mainBtn.disabled = true;
+        mainBtn.textContent = 'Trả lời';
+        mainBtn.className = 'btn btn-primary action-main';
+        mapEl.innerHTML = '';
+        return;
+      }
+
+      sqBody.classList.remove('hidden');
+      sqEmpty.classList.add('hidden');
+      starBtn.classList.remove('hidden');
+
+      if (curIdx >= list.length) curIdx = list.length - 1;
+      if (curIdx < 0) curIdx = 0;
+
+      const q = list[curIdx];
+      const graded = st.graded[q.id];
+      const isGraded = Boolean(graded);
+      const isStar = store.starred.includes(q.id);
+
+      document.getElementById('sqIndex').textContent = `Câu ${curIdx + 1} / ${list.length}`;
+      if (isGraded) {
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = graded.correct ? '✓ Chính xác' : '✗ Chưa đúng';
+        statusEl.className = `badge ${graded.correct ? 'badge-ok' : 'badge-bad'}`;
+      } else if (st.skipped.includes(q.id)) {
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = '⏭ Đã bỏ qua';
+        statusEl.className = 'badge badge-warn';
+      } else {
+        statusEl.classList.add('hidden');
+      }
+
+      starBtn.textContent = isStar ? '★' : '☆';
+      starBtn.classList.toggle('active', isStar);
+      starBtn.setAttribute('aria-pressed', String(isStar));
+
+      document.getElementById('sqText').innerHTML = q.q;
+
+      const optWrap = document.getElementById('sqOptions');
+      optWrap.innerHTML = '';
+      q.opts.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.disabled = isGraded;
+        let cls = 'opt-btn';
+        let mark = '';
+        if (isGraded) {
+          if (idx === q.ans) {
+            cls += ' correct';
+            mark = '<span class="opt-mark" aria-hidden="true">✓</span>';
+          } else if (idx === graded.chosen && !graded.correct) {
+            cls += ' wrong';
+            mark = '<span class="opt-mark" aria-hidden="true">✗</span>';
+          } else {
+            cls += ' dimmed';
+          }
+        } else if (idx === pendingChoice) {
+          cls += ' selected';
+        }
+        b.className = cls;
+        b.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${escapeHtml(txt)}</span>${mark}`;
+        b.onclick = () => {
+          if (isGraded) return;
+          pendingChoice = idx;
+          optWrap.querySelectorAll('.opt-btn').forEach((el, i) => el.classList.toggle('selected', i === idx));
+          mainBtn.disabled = false;
+        };
+        optWrap.appendChild(b);
+      });
+
+      const expBox = document.getElementById('sqExplainBox');
+      if (isGraded) {
+        expBox.classList.remove('hidden');
+        expBox.className = `explain-box ${graded.correct ? 'ok' : 'bad'}`;
+        document.getElementById('sqExplainHead').innerHTML = `Đáp án đúng: <span style="text-decoration:underline">${LETTERS[q.ans]}. ${escapeHtml(q.opts[q.ans])}</span>`;
+        document.getElementById('sqExplainBody').textContent = q.exp;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      if (isGraded) {
+        skipBtn.classList.add('hidden');
+        mainBtn.disabled = false;
+        const isLast = curIdx === list.length - 1;
+        mainBtn.textContent = isLast ? 'Xem kết quả' : 'Tiếp theo →';
+        mainBtn.className = 'btn btn-ok action-main';
+      } else {
+        skipBtn.classList.remove('hidden');
+        mainBtn.disabled = pendingChoice === null;
+        mainBtn.textContent = 'Trả lời';
+        mainBtn.className = 'btn btn-primary action-main';
+      }
+      prevBtn.disabled = curIdx === 0;
+
+      // Map strictly for active list
+      const frag = document.createDocumentFragment();
+      list.forEach((item, i) => {
+        const g = st.graded[item.id];
+        const mb = document.createElement('button');
+        mb.type = 'button';
+        let cls = 'map-btn';
+        if (g) cls += g.correct ? ' ok' : ' bad';
+        else if (st.skipped.includes(item.id)) cls += ' skip';
+        if (i === curIdx) cls += ' active';
+        mb.className = cls;
+        mb.textContent = i + 1;
+        mb.setAttribute('aria-label', `Chuyển tới câu ${i + 1}`);
+        if (store.starred.includes(item.id)) {
+          const dot = document.createElement('span');
+          dot.className = 'map-star';
+          mb.appendChild(dot);
+        }
+        mb.onclick = () => {
+          curIdx = i;
+          pendingChoice = null;
+          hideSummary();
+          renderSingleQuestion();
+        };
+        frag.appendChild(mb);
+      });
+      mapEl.innerHTML = '';
+      mapEl.appendChild(frag);
+    }
+
+    function submitSingleAnswer() {
+      const list = getActiveSingleList();
+      if (!list.length) return;
+      const q = list[curIdx];
+      const st = getBankState(curBank);
+      if (st.graded[q.id]) {
+        if (curIdx < list.length - 1) {
+          curIdx++;
+          pendingChoice = null;
+          renderSingleQuestion();
+        } else {
+          showSingleSummary();
+        }
+        return;
+      }
+      if (pendingChoice === null) return;
+      st.graded[q.id] = { chosen: pendingChoice, correct: pendingChoice === q.ans };
+      st.skipped = st.skipped.filter(id => id !== q.id);
+      pendingChoice = null;
+      saveStore();
+      renderSingleQuestion();
+    }
+
+    function showSingleSummary() {
+      const st = getBankState(curBank);
+      const list = getActiveSingleList();
+      if (!list.length) return;
+      const s = computeStats(list, st);
+      const pct = Math.round((s.correct / Math.max(s.total, 1)) * 100);
+      const baseTitle = document.getElementById('singleTitle').textContent;
+      const scopeLabel = filterStar
+        ? ` • Bộ lọc: ⭐ Đã đánh dấu (${s.total} câu)`
+        : filterWrong
+          ? ` • Bộ lọc: ✗ Câu sai (${s.total} câu)`
+          : ` • Toàn bộ (${s.total} câu)`;
+
+      document.getElementById('sumSubTitle').textContent = baseTitle + scopeLabel;
+      document.getElementById('sumScore10').textContent = ((s.correct / Math.max(s.total, 1)) * 10).toFixed(1);
+      document.getElementById('sumPct').textContent = `${pct}%`;
+      document.getElementById('sumC').textContent = s.correct;
+      document.getElementById('sumW').textContent = s.wrong;
+      document.getElementById('sumS').textContent = s.skipped;
+      document.getElementById('sumU').textContent = s.unanswered;
+
+      const retryBtn = document.getElementById('btnSumRetryWrong');
+      retryBtn.classList.toggle('hidden', s.wrong === 0);
+      retryBtn.textContent = `↺ Làm lại các câu sai (${s.wrong})`;
+
+      document.getElementById('sumWrongList').innerHTML = s.wrongItems.length
+        ? `<h4 class="notes-label" style="color:var(--bad-text)">Xem lại các câu sai (${s.wrongItems.length}):</h4>` +
+          s.wrongItems.map(q => `<div class="wrong-item">
+            <div style="font-weight:700">${q.q}</div>
+            <div class="wrong-item-ans">Đáp án đúng: ${LETTERS[q.ans]}. ${escapeHtml(q.opts[q.ans])}</div>
+            <div class="wrong-item-exp">${escapeHtml(q.exp)}</div>
+          </div>`).join('')
+        : s.unanswered + s.skipped === 0
+          ? `<div style="padding:14px;border-radius:12px;background:var(--ok-soft);color:var(--ok-text);font-weight:800;text-align:center">Xuất sắc! Bạn trả lời đúng 100% nhóm câu hỏi này! 🎉</div>`
+          : `<div style="padding:12px;border-radius:12px;background:var(--surface-2);color:var(--text-2);font-weight:700;text-align:center">Chưa có câu sai nào trong nhóm đang xem (còn ${s.skipped + s.unanswered} câu chưa trả lời).</div>`;
+
+      const sumEl = document.getElementById('singleSummary');
+      sumEl.classList.remove('hidden');
+      sumEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =========================================================================
+       8. READING & CLOZE TEST (TARGETED DOM UPDATES — SIÊU NHẸ PIN)
+       ========================================================================= */
+    function openReading(rdId) {
+      curRdId = rdId;
+      document.getElementById('quizMenu').classList.add('hidden');
+      document.getElementById('singleRunner').classList.add('hidden');
+      document.getElementById('readingRunner').classList.remove('hidden');
+      const pBody = document.getElementById('rdPassageBody');
+      pBody.classList.remove('hidden');
+      document.getElementById('btnTogglePassage').textContent = 'Thu gọn';
+      renderReading();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateReadingPickCounter(rd, st) {
+      const pickedCount = rd.questions.filter(q => st.picks[q.id] !== undefined).length;
+      const badge = document.getElementById('rdPickBadge');
+      badge.textContent = `Đã chọn ${pickedCount}/${rd.questions.length}`;
+      badge.className = `badge ${pickedCount === rd.questions.length ? 'badge-ok' : 'badge-primary'}`;
+    }
+
+    function renderReading() {
+      const rd = READING_SETS.find(r => r.id === curRdId);
+      const st = getRdState(curRdId);
+      document.getElementById('rdTitle').textContent = `${rd.badge} — ${rd.title}`;
+      document.getElementById('rdPassageBody').innerHTML = rd.passage.map(p => `<p>${p}</p>`).join('');
+
+      updateReadingPickCounter(rd, st);
+      const scoreBadge = document.getElementById('rdScoreBadge');
+      if (st.submitted) {
+        const ok = rd.questions.filter(q => st.picks[q.id] === q.ans).length;
+        scoreBadge.textContent = `Điểm: ${ok}/${rd.questions.length} (${Math.round((ok / rd.questions.length) * 100)}%)`;
+        scoreBadge.classList.remove('hidden');
+      } else {
+        scoreBadge.classList.add('hidden');
+      }
+
+      const wrap = document.getElementById('rdQuestions');
+      wrap.innerHTML = '';
+      const frag = document.createDocumentFragment();
+
+      rd.questions.forEach((q, qIdx) => {
+        const picked = st.picks[q.id];
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('div');
+        title.className = 'rd-q-title';
+        title.innerHTML = `<span class="rd-q-num">Câu ${qIdx + 1}.</span>${escapeHtml(q.q)}`;
+        card.appendChild(title);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'rd-opts';
+        q.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = st.submitted;
+          let cls = 'rd-opt';
+          let mark = '';
+          if (st.submitted) {
+            if (oIdx === q.ans) {
+              cls += ' correct';
+              mark = '<span class="opt-mark" aria-hidden="true">✓</span>';
+            } else if (oIdx === picked && picked !== q.ans) {
+              cls += ' wrong';
+              mark = '<span class="opt-mark" aria-hidden="true">✗</span>';
+            } else {
+              cls += ' dimmed';
+            }
+          } else if (oIdx === picked) {
+            cls += ' selected';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[oIdx]}</span><span>${escapeHtml(opt)}</span>${mark}`;
+
+          if (!st.submitted) {
+            btn.onclick = () => {
+              st.picks[q.id] = oIdx;
+              saveStore();
+              // Targeted update: ONLY toggle classes inside this single question card
+              optsDiv.querySelectorAll('.rd-opt').forEach((el, i) => el.classList.toggle('selected', i === oIdx));
+              updateReadingPickCounter(rd, st);
+            };
+          }
+          optsDiv.appendChild(btn);
+        });
+        card.appendChild(optsDiv);
+
+        if (st.submitted) {
+          const exp = document.createElement('div');
+          exp.className = 'rd-exp';
+          exp.innerHTML = `<b>Đáp án ${LETTERS[q.ans]}:</b> ${escapeHtml(q.exp)}`;
+          card.appendChild(exp);
+        }
+        frag.appendChild(card);
+      });
+      wrap.appendChild(frag);
+
+      document.getElementById('btnSubmitReading').classList.toggle('hidden', st.submitted);
+      document.getElementById('rdPostActions').classList.toggle('hidden', !st.submitted);
+    }
+
+    /* =========================================================================
+       9. TAB 2 (TRA CỨU ĐÁP ÁN) & TAB 3 (SỔ TAY BẪY + FLASHCARDS)
+       ========================================================================= */
+    function renderKeyPills() {
+      const pills = document.getElementById('keyFilterPills');
+      pills.innerHTML = KEY_DATA.map(s =>
+        `<button type="button" class="pill-btn ${s.id === curKeySec ? 'active' : ''}" data-keysec="${s.id}">${escapeHtml(s.label)}</button>`
+      ).join('');
+      pills.querySelectorAll('[data-keysec]').forEach(btn => {
+        btn.onclick = () => {
+          curKeySec = btn.dataset.keysec;
+          renderKeyPills();
+          renderKeyRows();
+        };
+      });
+    }
+
+    function renderKeyRows() {
+      const q = document.getElementById('keySearch').value.trim().toLowerCase();
+      const sec = KEY_DATA.find(s => s.id === curKeySec);
+      document.getElementById('keyTitle').textContent = q ? `Kết quả tìm kiếm "${q}"` : sec.title;
+
+      let rows = [];
+      if (q) {
+        KEY_DATA.forEach(s => s.items.forEach(it => {
+          if (`${it[0]} ${it[2]} ${it[3]} ${s.shortLabel} ${s.label}`.toLowerCase().includes(q)) {
+            rows.push([`${s.shortLabel} • ${it[0]}`, it[1], it[2], it[3], it[4]]);
+          }
+        }));
+      } else {
+        rows = sec.items;
+      }
+
+      document.getElementById('keyCount').textContent = `${rows.length} mục`;
+      document.getElementById('keyTbody').innerHTML = rows.length
+        ? rows.map(r => `
+            <tr>
+              <td class="key-cell-q" style="font-weight:800">${escapeHtml(r[0])}</td>
+              <td class="key-cell-ans"><span class="key-ans">${escapeHtml(r[1])}</span></td>
+              <td class="key-cell-kw key-kw">${escapeHtml(r[2])}</td>
+              <td class="key-cell-exp key-exp">${r[4] ? '<span class="trap-tag">Hay nhầm</span>' : ''}${escapeHtml(r[3])}</td>
+            </tr>`).join('')
+        : `<tr><td colspan="4" style="padding:28px 16px;text-align:center;color:var(--text-3)">Không tìm thấy kết quả phù hợp.</td></tr>`;
+    }
+
+    function renderNotes() {
+      document.getElementById('pitfallsGrid').innerHTML = PITFALLS.map(p => `
+        <div class="card">
+          <div class="pitfall-title">${p.t}</div>
+          <div class="pitfall-desc">${p.d}</div>
+        </div>`).join('');
+
+      document.getElementById('fcTotalCount').textContent = FLASHCARDS.length;
+      document.getElementById('fcLearnedCount').textContent = store.learnedFc.length;
+      document.getElementById('flashcardsGrid').innerHTML = FLASHCARDS.map(f => {
+        const done = store.learnedFc.includes(f.id);
+        return `
+        <div>
+          <button type="button" class="flip-card ${done ? 'learned' : ''}" aria-label="Lật thẻ ${escapeHtml(f.f)}">
+            <span class="flip-inner">
+              <span class="flip-face flip-front">
+                <span class="flip-front-text">${escapeHtml(f.f)}</span>
+                <span class="flip-hint">Chạm để lật mặt</span>
+              </span>
+              <span class="flip-face flip-back">${escapeHtml(f.b)}</span>
+            </span>
+          </button>
+          <button type="button" class="fc-toggle-btn ${done ? 'done' : ''}" data-fc-id="${f.id}">
+            ${done ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc'}
+          </button>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.onclick = () => card.classList.toggle('flipped');
+      });
+      document.querySelectorAll('[data-fc-id]').forEach(btn => {
+        btn.onclick = () => toggleLearnedFc(btn.dataset.fcId, btn);
+      });
+    }
+
+    function toggleLearnedFc(id, btn) {
+      const idx = store.learnedFc.indexOf(id);
+      const isNowDone = idx === -1;
+      if (isNowDone) store.learnedFc.push(id);
+      else store.learnedFc.splice(idx, 1);
+      saveStore();
+      // Targeted update: don't reset flip state of other flashcards
+      btn.classList.toggle('done', isNowDone);
+      btn.textContent = isNowDone ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc';
+      btn.previousElementSibling.classList.toggle('learned', isNowDone);
+      document.getElementById('fcLearnedCount').textContent = store.learnedFc.length;
+    }
+
+    /* =========================================================================
+       10. EVENT BINDINGS & INIT
+       ========================================================================= */
+    function syncThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+    document.getElementById('themeToggle').onclick = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('eng10_theme_v2', isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeIcon();
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${t}`));
+      };
+    });
+
+    document.getElementById('btnBackMenu1').onclick = backToMenu;
+    document.getElementById('btnBackMenu2').onclick = backToMenu;
+    document.getElementById('btnSumBackMenu').onclick = backToMenu;
+
+    document.getElementById('btnMainAction').onclick = submitSingleAnswer;
+    document.getElementById('btnPrevQ').onclick = () => {
+      if (curIdx > 0) { curIdx--; pendingChoice = null; hideSummary(); renderSingleQuestion(); }
+    };
+    document.getElementById('btnSkipQ').onclick = () => {
+      const list = getActiveSingleList();
+      if (!list.length) return;
+      const q = list[curIdx];
+      const st = getBankState(curBank);
+      if (!st.graded[q.id] && !st.skipped.includes(q.id)) st.skipped.push(q.id);
+      saveStore();
+      if (curIdx < list.length - 1) curIdx++;
+      pendingChoice = null;
+      hideSummary();
+      renderSingleQuestion();
+    };
+    document.getElementById('btnStarQ').onclick = () => {
+      const list = getActiveSingleList();
+      if (!list.length) return;
+      const q = list[curIdx];
+      if (store.starred.includes(q.id)) store.starred = store.starred.filter(id => id !== q.id);
+      else store.starred.push(q.id);
+      saveStore();
+      renderSingleQuestion();
+    };
+    document.getElementById('btnRedoCurrent').onclick = () => {
+      const list = getActiveSingleList();
+      if (!list.length) return;
+      const q = list[curIdx];
+      const st = getBankState(curBank);
+      delete st.graded[q.id];
+      st.skipped = st.skipped.filter(id => id !== q.id);
+      pendingChoice = null;
+      hideSummary();
+      saveStore();
+      renderSingleQuestion();
+    };
+    document.getElementById('btnShuffle').onclick = () => {
+      curList = shuffleArr(curList);
+      curIdx = 0;
+      pendingChoice = null;
+      hideSummary();
+      toast('Đã xáo trộn thứ tự câu hỏi!');
+      renderSingleQuestion();
+    };
+    document.getElementById('btnOnlyStar').onclick = () => {
+      filterStar = !filterStar;
+      if (filterStar) filterWrong = false;
+      curIdx = 0; pendingChoice = null; hideSummary();
+      renderSingleQuestion();
+    };
+    document.getElementById('btnOnlyWrong').onclick = () => {
+      filterWrong = !filterWrong;
+      if (filterWrong) filterStar = false;
+      curIdx = 0; pendingChoice = null; hideSummary();
+      renderSingleQuestion();
+    };
+    document.getElementById('btnClearFilter').onclick = clearFilters;
+    document.getElementById('btnEmptyClearFilter').onclick = clearFilters;
+    document.getElementById('btnRetryWrongNow').onclick = () => {
+      const s = computeStats(curList, getBankState(curBank));
+      askConfirm(`Mở lại ${s.wrong} câu sai?`, 'Các câu sai sẽ được xóa kết quả cũ và đưa lên đầu để bạn làm lại.', () => retryWrongItems(s.wrongItems));
+    };
+    document.getElementById('btnResetSection').onclick = () => {
+      askConfirm('Làm lại phần này?', 'Xóa toàn bộ kết quả đã chấm của phần hiện tại để làm lại từ đầu?', () => {
+        store.single[curBank] = { graded: {}, skipped: [] };
+        filterStar = false; filterWrong = false; curIdx = 0; pendingChoice = null;
+        hideSummary();
+        saveStore();
+        toast('Đã đặt lại phần luyện tập!');
+        renderSingleQuestion();
+      });
+    };
+    document.getElementById('btnSumRetryWrong').onclick = () => {
+      const list = getActiveSingleList();
+      const s = computeStats(list, getBankState(curBank));
+      retryWrongItems(s.wrongItems);
+    };
+    document.getElementById('btnSumReset').onclick = () => document.getElementById('btnResetSection').click();
+
+    // Reading controls
+    document.getElementById('btnTogglePassage').onclick = () => {
+      const b = document.getElementById('rdPassageBody');
+      const hidden = b.classList.toggle('hidden');
+      document.getElementById('btnTogglePassage').textContent = hidden ? 'Mở đoạn văn' : 'Thu gọn';
+    };
+    document.getElementById('btnSubmitReading').onclick = () => {
+      const rd = READING_SETS.find(r => r.id === curRdId);
+      const st = getRdState(curRdId);
+      const blankCount = rd.questions.filter(q => st.picks[q.id] === undefined).length;
+      const doSubmit = () => {
+        st.submitted = true;
+        saveStore();
+        renderReading();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      if (blankCount > 0) {
+        askConfirm('Còn câu chưa chọn', `Bạn còn ${blankCount} câu chưa chọn đáp án. Vẫn muốn nộp bài đọc?`, doSubmit);
+      } else {
+        doSubmit();
+      }
+    };
+    document.getElementById('btnRetryReading').onclick = () => {
+      store.reading[curRdId] = { picks: {}, submitted: false };
+      saveStore();
+      renderReading();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('btnNextReading').onclick = () => {
+      const idx = READING_SETS.findIndex(r => r.id === curRdId);
+      openReading(READING_SETS[(idx + 1) % READING_SETS.length].id);
+    };
+
+    document.getElementById('keySearch').addEventListener('input', renderKeyRows);
+
+    // Keyboard shortcuts (safe against Ctrl/Cmd/Alt, modal, summary, inputs)
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modalCleanup) {
+        modalCleanup();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!document.getElementById('confirmModal').classList.contains('hidden')) return;
+      if (!document.getElementById('singleSummary').classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      const inSingle = !document.getElementById('singleRunner').classList.contains('hidden') && !document.getElementById('tab-quiz').classList.contains('hidden');
+      if (!inSingle) return;
+
+      const list = getActiveSingleList();
+      if (!list.length) return;
+      const q = list[curIdx];
+      const st = getBankState(curBank);
+      const key = e.key.toLowerCase();
+
+      if (['a', 'b', 'c', 'd'].includes(key) && !st.graded[q.id]) {
+        const idx = 'abcd'.indexOf(key);
+        pendingChoice = idx;
+        document.querySelectorAll('#sqOptions .opt-btn').forEach((el, i) => el.classList.toggle('selected', i === idx));
+        document.getElementById('btnMainAction').disabled = false;
+      } else if (key === 'enter') {
+        e.preventDefault();
+        submitSingleAnswer();
+      } else if (key === 'arrowright') {
+        if (curIdx < list.length - 1) { curIdx++; pendingChoice = null; renderSingleQuestion(); }
+      } else if (key === 'arrowleft') {
+        if (curIdx > 0) { curIdx--; pendingChoice = null; renderSingleQuestion(); }
+      } else if (key === 's') {
+        document.getElementById('btnStarQ').click();
+      }
+    });
+
+    // Boot
+    syncThemeIcon();
+    loadStore();
+    renderQuizMenu();
+    renderKeyPills();
+    renderKeyRows();
+    renderNotes();
+  </script>
+</body>
+</html>
